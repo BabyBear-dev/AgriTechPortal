@@ -332,26 +332,34 @@
             .ai-chat-panel { bottom: 12px; right: 12px; left: 12px; width: auto; height: 60vh; }
             .ai-fab { bottom: 80px; right: 12px; }
         }
+
+        /* ---- AgriAI icon system ---- */
+        .ico { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.2em; flex: none; }
+        .ico-lg { width: 2rem; height: 2rem; }
+        .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+        .dot.on { background: #10b981; box-shadow: 0 0 6px #10b981; }
+        .dot.off { background: #6b7280; }
     </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="url(#g-sprout)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-sprout" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-sprout)" fill-opacity=".22" d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path fill="url(#g-sprout)" fill-opacity=".22" d="M12 14c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/><path d="M12 21v-9M7 21h10"/></symbol><symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="url(#g-dashboard)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-dashboard" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-dashboard)" fill-opacity=".22" d="M4 4h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2z"/><path d="M14 4h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2z"/><path d="M4 14h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2z"/><path fill="url(#g-dashboard)" fill-opacity=".22" d="M14 14h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2z"/></symbol><symbol id="i-farm-setup" viewBox="0 0 24 24" fill="none" stroke="url(#g-farm-setup)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-farm-setup" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-farm-setup)" fill-opacity=".22" d="M4 21V10.5L12 4l8 6.5V21z"/><path d="M9 21v-6h6v6M9 15l6 6M15 15l-6 6"/></symbol><symbol id="i-zones" viewBox="0 0 24 24" fill="none" stroke="url(#g-zones)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-zones" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-zones)" fill-opacity=".22" d="M3 16h18v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M7.5 16v-5M16.5 16v-7"/><path fill="url(#g-zones)" fill-opacity=".22" d="M7.5 12c0-2-1.5-3-3.5-3 0 2 1.5 3 3.5 3z"/><path fill="url(#g-zones)" fill-opacity=".22" d="M16.5 10c0-2.5 1.5-4 4-4 0 2.5-1.5 4-4 4z"/></symbol><symbol id="i-ai-leaf" viewBox="0 0 24 24" fill="none" stroke="url(#g-ai-leaf)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-ai-leaf" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-ai-leaf)" fill-opacity=".22" d="M3 21C3 12 7 8 14 8c0 8-3 13-11 13z"/><path d="M3 21l8-8"/><path fill="url(#g-ai-leaf)" fill-opacity=".22" d="M19 2l.8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8z"/></symbol><symbol id="i-automation" viewBox="0 0 24 24" fill="none" stroke="url(#g-automation)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-automation" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-automation)" fill-opacity=".22" d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M12.5 10l-2.5 4h3l-1.5 3.5"/></symbol><symbol id="i-harvest" viewBox="0 0 24 24" fill="none" stroke="url(#g-harvest)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-harvest" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-harvest)" fill-opacity=".22" d="M12 9c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 9c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5zM12 14c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 14c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5z"/><path fill="url(#g-harvest)" fill-opacity=".22" d="M12 2.5c1.2 1.2 1.2 3 0 4.5-1.2-1.5-1.2-3.3 0-4.5z"/><path d="M12 21V9"/></symbol><symbol id="i-farm-memory" viewBox="0 0 24 24" fill="none" stroke="url(#g-farm-memory)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-farm-memory" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-farm-memory)" fill-opacity=".22" d="M12 3a5 5 0 0 0-4.6 7A4 4 0 0 0 9 17.5h6a4 4 0 0 0 1.6-7.5A5 5 0 0 0 12 3z"/><path d="M12 17.5V21M12 14l-2-2M12 15.5l2-2"/></symbol><symbol id="i-reports" viewBox="0 0 24 24" fill="none" stroke="url(#g-reports)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-reports" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path d="M3 18l5-5 4 3 4.5-9.5"/><path fill="url(#g-reports)" fill-opacity=".22" d="M16.5 6.5c0-3 1.5-4.5 4.5-4.5 0 3-1.5 4.5-4.5 4.5z"/><path d="M3 21h18"/></symbol><symbol id="i-admin" viewBox="0 0 24 24" fill="none" stroke="url(#g-admin)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-admin" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/><circle fill="url(#g-admin)" fill-opacity=".22" cx="12" cy="12" r="6"/><path fill="url(#g-admin)" fill-opacity=".22" d="M12 12.5c0-1.5-1-2.5-2.5-2.5 0 1.5 1 2.5 2.5 2.5z"/><path d="M12 15v-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="url(#g-alert)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-alert" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path fill="url(#g-alert)" fill-opacity=".22" d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol><symbol id="i-location" viewBox="0 0 24 24" fill="none" stroke="url(#g-location)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-location" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-location)" fill-opacity=".22" d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><path d="M12 14V9.5M12 10.5c0-1.5-1-2.5-2.5-2.5 0 1.5 1 2.5 2.5 2.5zM12 10.5c0-1.5 1-2.5 2.5-2.5 0 1.5-1 2.5-2.5 2.5z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="url(#g-search)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-search" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/><path fill="url(#g-search)" fill-opacity=".22" d="M7.5 12.5c0-3 1.5-4.5 4.5-4.5 0 3-1.5 4.5-4.5 4.5z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="url(#g-chat)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-chat" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-chat)" fill-opacity=".22" d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-4.5 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path fill="url(#g-chat)" fill-opacity=".22" d="M8.5 12c0-3 1.5-4.5 5-4.5 0 3-1.5 4.5-5 4.5z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="url(#g-sparkle)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-sparkle" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-sparkle)" fill-opacity=".22" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path fill="url(#g-sparkle)" fill-opacity=".22" d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol><symbol id="i-greenhouse" viewBox="0 0 24 24" fill="none" stroke="url(#g-greenhouse)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-greenhouse" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-greenhouse)" fill-opacity=".22" d="M3 20v-6a9 9 0 0 1 18 0v6z"/><path d="M12 5v15M3 14h18M7.5 8.2V20M16.5 8.2V20M2 20h20"/></symbol><symbol id="i-temperature" viewBox="0 0 24 24" fill="none" stroke="url(#g-temperature)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-temperature" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-temperature)" fill-opacity=".22" d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7M17 6h3M17 9.5h2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="url(#g-plus)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-plus" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="url(#g-check)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-check" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><circle fill="url(#g-check)" fill-opacity=".22" cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="url(#g-refresh)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-refresh" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path d="M20 11a8 8 0 0 0-14-4.5L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14 4.5l2-2M20 20v-4.5h-4.5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="url(#g-trash)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-trash" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fca5a5"/><stop offset=".55" stop-color="#f87171"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><path fill="url(#g-trash)" fill-opacity=".22" d="M6 7l1 13h10l1-13z"/><path d="M4 7h16M9 7V4h6v3M10 11v6M14 11v6"/></symbol><symbol id="i-export" viewBox="0 0 24 24" fill="none" stroke="url(#g-export)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-export" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16"/></symbol><symbol id="i-sensor" viewBox="0 0 24 24" fill="none" stroke="url(#g-sensor)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-sensor" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><rect fill="url(#g-sensor)" fill-opacity=".22" x="8.5" y="4" width="7" height="8" rx="1.5"/><path d="M12 12v9M5 21h14M18 6.5a4 4 0 0 1 0 3M20.5 5a7 7 0 0 1 0 6M6 6.5a4 4 0 0 0 0 3M3.5 5a7 7 0 0 0 0 6"/></symbol><symbol id="i-activity-log" viewBox="0 0 24 24" fill="none" stroke="url(#g-activity-log)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-activity-log" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-activity-log)" fill-opacity=".22" d="M6 5.5H5a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1z"/><path d="M8 4h8v3H8z"/><path fill="url(#g-activity-log)" fill-opacity=".22" d="M8.5 17c0-4 2-6 6.5-6 0 4-2 6-6.5 6z"/></symbol><symbol id="i-time-to-harvest" viewBox="0 0 24 24" fill="none" stroke="url(#g-time-to-harvest)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-time-to-harvest" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/><path fill="url(#g-time-to-harvest)" fill-opacity=".22" d="M9.5 18.5h5L12 15z"/></symbol><symbol id="i-yield" viewBox="0 0 24 24" fill="none" stroke="url(#g-yield)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-yield" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-yield)" fill-opacity=".22" d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 9l2-5h14l2 5M9 13v4M15 13v4"/></symbol><symbol id="i-confidence" viewBox="0 0 24 24" fill="none" stroke="url(#g-confidence)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-confidence" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle fill="url(#g-confidence)" fill-opacity=".22" cx="12" cy="12" r="1.8"/></symbol><symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="url(#g-email)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-email" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-email)" fill-opacity=".22" d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol><symbol id="i-password" viewBox="0 0 24 24" fill="none" stroke="url(#g-password)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-password" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-password)" fill-opacity=".22" d="M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 19v-3.5M12 16c0-1.2-.8-2-2-2 0 1.2.8 2 2 2zM12 16c0-1.2.8-2 2-2 0 1.2-.8 2-2 2z"/></symbol><symbol id="i-user-farmer" viewBox="0 0 24 24" fill="none" stroke="url(#g-user-farmer)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-user-farmer" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-user-farmer)" fill-opacity=".22" d="M2.5 14c0 2 4.3 3.5 9.5 3.5s9.5-1.5 9.5-3.5c0-1-1.7-1.5-4.5-1.5H7C4.2 12.5 2.5 13 2.5 14z"/><path d="M7 12.5C7 8 8.5 5.5 12 5.5s5 2.5 5 7M7.2 10.5h9.6"/></symbol><symbol id="i-role-shield" viewBox="0 0 24 24" fill="none" stroke="url(#g-role-shield)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-role-shield" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-role-shield)" fill-opacity=".22" d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 14c0-3 1.7-5 6-5 0 3-1.7 5-6 5zM9 14l3.5-3"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="url(#g-close)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-close" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="url(#g-save)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-save" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-save)" fill-opacity=".22" d="M5 4h11l3 3v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="url(#g-globe)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-globe" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><circle fill="url(#g-globe)" fill-opacity=".22" cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol><symbol id="i-humidity" viewBox="0 0 24 24" fill="none" stroke="url(#g-humidity)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-humidity" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-humidity)" fill-opacity=".22" d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol><symbol id="i-soil-moisture" viewBox="0 0 24 24" fill="none" stroke="url(#g-soil-moisture)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-soil-moisture" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-soil-moisture)" fill-opacity=".22" d="M4 16h16v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path fill="url(#g-soil-moisture)" fill-opacity=".22" d="M12 3c2 2.5 3 4 3 5.5a3 3 0 0 1-6 0c0-1.5 1-3 3-5.5z"/><path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></symbol><symbol id="i-ph-nutrients" viewBox="0 0 24 24" fill="none" stroke="url(#g-ph-nutrients)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-ph-nutrients" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-ph-nutrients)" fill-opacity=".22" d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M9 3h6M7.5 15h9"/></symbol><symbol id="i-sunlight" viewBox="0 0 24 24" fill="none" stroke="url(#g-sunlight)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-sunlight" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle fill="url(#g-sunlight)" fill-opacity=".22" cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol><symbol id="i-co2-air" viewBox="0 0 24 24" fill="none" stroke="url(#g-co2-air)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-co2-air" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-co2-air)" fill-opacity=".22" d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 9z"/><path fill="url(#g-co2-air)" fill-opacity=".22" d="M12 15c0-2-1.2-3-3-3 0 2 1.2 3 3 3z"/></symbol></svg>
 <div class="agri-bg-canvas" id="bgCanvas"></div>
-<div class="bg-plant-silhouette plant-left">🌿</div>
-<div class="bg-plant-silhouette plant-right">🌳</div>
+<div class="bg-plant-silhouette plant-left"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+<div class="bg-plant-silhouette plant-right"><svg class="ico" aria-hidden="true"><use href="#i-harvest"/></svg></div>
 <div class="bg-grid-overlay"></div>
 
 <nav class="sidebar">
-    <div class="logo"><span>🌱</span> AgriAI</div>
-    <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="icon">📊</span> Dashboard</div>
-    <div class="nav-item" data-page="onboarding" onclick="navigate('onboarding')"><span class="icon">🏗️</span> Farm Setup</div>
-    <div class="nav-item" data-page="zones" onclick="navigate('zones')"><span class="icon">🌿</span> Zones</div>
-    <div class="nav-item" data-page="recommendations" onclick="navigate('recommendations')"><span class="icon">🤖</span> Recommendations <span class="badge danger" style="margin-left:auto; font-size:0.6rem;" id="recBadge">0</span></div>
-    <div class="nav-item" data-page="automation" onclick="navigate('automation')"><span class="icon">⚡</span> Automation</div>
-    <div class="nav-item" data-page="harvest" onclick="navigate('harvest')"><span class="icon">🌾</span> Harvest</div>
-    <div class="nav-item" data-page="memory" onclick="navigate('memory')"><span class="icon">🧠</span> Farm Memory</div>
-    <div class="nav-item" data-page="reports" onclick="navigate('reports')"><span class="icon">📈</span> Reports</div>
+    <div class="logo"><span><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></span> AgriAI</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-dashboard"/></svg></span> Dashboard</div>
+    <div class="nav-item" data-page="onboarding" onclick="navigate('onboarding')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-farm-setup"/></svg></span> Farm Setup</div>
+    <div class="nav-item" data-page="zones" onclick="navigate('zones')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-zones"/></svg></span> Zones</div>
+    <div class="nav-item" data-page="recommendations" onclick="navigate('recommendations')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-ai-leaf"/></svg></span> Recommendations <span class="badge danger" style="margin-left:auto; font-size:0.6rem;" id="recBadge">0</span></div>
+    <div class="nav-item" data-page="automation" onclick="navigate('automation')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-automation"/></svg></span> Automation</div>
+    <div class="nav-item" data-page="harvest" onclick="navigate('harvest')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-harvest"/></svg></span> Harvest</div>
+    <div class="nav-item" data-page="memory" onclick="navigate('memory')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-farm-memory"/></svg></span> Farm Memory</div>
+    <div class="nav-item" data-page="reports" onclick="navigate('reports')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-reports"/></svg></span> Reports</div>
     <hr class="nav-divider" id="navDivider" />
-    <div class="nav-item" data-page="admin" onclick="navigate('admin')"><span class="icon">⚙️</span> Admin</div>
+    <div class="nav-item" data-page="admin" onclick="navigate('admin')"><span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-admin"/></svg></span> Admin</div>
     <div class="sidebar-footer">
         <div class="user-badge"><div class="avatar" id="userAvatar">A</div><div><div style="font-weight:600; font-size:0.8rem;" id="userName">User</div><div style="font-size:0.65rem; color:var(--text-muted);" id="userRole">Owner</div></div></div>
         <button class="logout-btn" style="width:100%;" onclick="logout()">Sign Out</button>
@@ -361,7 +369,7 @@
 <div class="main-content">
     <div class="top-bar">
         <div class="page-title">
-            <h2 id="pageTitle">📊 Dashboard</h2>
+            <h2 id="pageTitle"><svg class="ico" aria-hidden="true"><use href="#i-dashboard"/></svg> Dashboard</h2>
             <div class="sub" id="pageSub">Real-time farm intelligence</div>
         </div>
         <div class="actions">
@@ -372,25 +380,25 @@
 
     <section id="page-dashboard" class="page-section active">
         <div class="card-grid">
-            <div class="card" id="dashHealthCard"><div class="label">🌿 Overall Health</div><div class="value" id="dashHealth">--%</div><div class="meta" id="dashHealthMeta">Loading...</div></div>
-            <div class="card" id="dashAlertsCard"><div class="label">⚠️ Active Alerts</div><div class="value" id="dashAlerts" style="color:var(--warning);">0</div><div class="meta">0 high · 0 medium</div></div>
-            <div class="card" id="dashPendingRecsCard"><div class="label">🤖 Pending Recommendations</div><div class="value" id="dashPendingRecs" style="color:var(--emerald-bright);">0</div><div class="meta" id="dashPendingRecsMeta">Loading...</div></div>
-            <div class="card" id="dashNextHarvestCard"><div class="label">🌾 Next Harvest</div><div class="value" id="dashNextHarvest">-- days</div><div class="meta" id="dashNextHarvestMeta">Loading...</div></div>
+            <div class="card" id="dashHealthCard"><div class="label"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg> Overall Health</div><div class="value" id="dashHealth">--%</div><div class="meta" id="dashHealthMeta">Loading...</div></div>
+            <div class="card" id="dashAlertsCard"><div class="label"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> Active Alerts</div><div class="value" id="dashAlerts" style="color:var(--warning);">0</div><div class="meta">0 high · 0 medium</div></div>
+            <div class="card" id="dashPendingRecsCard"><div class="label"><svg class="ico" aria-hidden="true"><use href="#i-ai-leaf"/></svg> Pending Recommendations</div><div class="value" id="dashPendingRecs" style="color:var(--emerald-bright);">0</div><div class="meta" id="dashPendingRecsMeta">Loading...</div></div>
+            <div class="card" id="dashNextHarvestCard"><div class="label"><svg class="ico" aria-hidden="true"><use href="#i-harvest"/></svg> Next Harvest</div><div class="value" id="dashNextHarvest">-- days</div><div class="meta" id="dashNextHarvestMeta">Loading...</div></div>
         </div>
 
         <div class="card" id="aiSummaryCard" style="border-left:4px solid var(--emerald-bright);">
-            <div class="label" style="margin-bottom:6px;">🤖 AI Climate Summary</div>
+            <div class="label" style="margin-bottom:6px;"><svg class="ico" aria-hidden="true"><use href="#i-ai-leaf"/></svg> AI Climate Summary</div>
             <div style="font-size:0.92rem; color:#e5e7eb; line-height:1.6;" id="briefingText">Loading AI briefing...</div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; flex-wrap:wrap; gap:10px;">
                 <div class="timestamp"><span class="dot"></span> Analyzed: <span id="briefingTime">just now</span></div>
                 <button class="btn-primary" style="padding:6px 14px; font-size:0.75rem;" onclick="askAI('Dashboard briefing, zone ' + DEFAULT_ZONE_ID)">
-                    🤖 Ask a follow-up
+                    <svg class="ico" aria-hidden="true"><use href="#i-ai-leaf"/></svg> Ask a follow-up
                 </button>
             </div>
         </div>
 
         <div class="card" style="margin-top:20px;">
-            <div class="label" style="margin-bottom:10px;">📍 Farm Location <span style="font-size:0.65rem; color:var(--text-muted); font-weight:500; margin-left:6px;">(South Africa · street-level accuracy)</span></div>
+            <div class="label" style="margin-bottom:10px;"><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg> Farm Location <span style="font-size:0.65rem; color:var(--text-muted); font-weight:500; margin-left:6px;">(South Africa · street-level accuracy)</span></div>
             <div id="map" style="height:350px; border-radius:12px; border:1px solid var(--card-border);"></div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; flex-wrap:wrap; gap:10px;">
                 <span style="color:var(--text-muted); font-size:0.85rem;">
@@ -398,23 +406,23 @@
                 </span>
                 <span id="addressDisplay" style="color:var(--text-muted); font-size:0.85rem; flex:1; min-width:200px;">Address: Not set</span>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <button class="btn-location" id="useLocationBtn" onclick="useMyLocation()">📍 Use My Location</button>
-                    <button class="btn-primary" onclick="saveLocation()">💾 Save Location</button>
+                    <button class="btn-location" id="useLocationBtn" onclick="useMyLocation()"><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg> Use My Location</button>
+                    <button class="btn-primary" onclick="saveLocation()"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> Save Location</button>
                 </div>
             </div>
         </div>
 
         <div class="card" style="margin-top:20px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <div class="label">💬 Ask AgriAI</div>
-                <button class="btn-danger" style="padding:6px 12px; font-size:0.75rem;" onclick="clearChatHistory()">🗑️ Clear All</button>
+                <div class="label"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Ask AgriAI</div>
+                <button class="btn-danger" style="padding:6px 12px; font-size:0.75rem;" onclick="clearChatHistory()"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Clear All</button>
             </div>
 
             <div class="chat-layout">
                 <div class="chat-history-sidebar">
                     <div class="chat-history-header">
                         <button class="new-chat-btn" onclick="startNewChat()">
-                            <span>✨</span> New Chat
+                            <span><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg></span> New Chat
                         </button>
                         <input type="text" id="historySearch" placeholder="Search conversations…" oninput="renderConversationsList()" />
                     </div>
@@ -426,7 +434,7 @@
                 <div class="chat-main">
                     <div class="chat-messages" id="chatMessages">
                         <div class="chat-message ai">
-                            <div class="sender">🌱 AgriAI</div>
+                            <div class="sender"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg> AgriAI</div>
                             <div class="content">Hi! I know your farm's location, weather, sensors, and crop stage. Ask me anything — or click New Chat to start fresh.</div>
                         </div>
                     </div>
@@ -441,7 +449,7 @@
     </section>
 
     <section id="page-onboarding" class="page-section">
-        <h3 style="color:var(--emerald-bright); margin-bottom:16px;">🏗️ Farm Setup</h3>
+        <h3 style="color:var(--emerald-bright); margin-bottom:16px;"><svg class="ico" aria-hidden="true"><use href="#i-farm-setup"/></svg> Farm Setup</h3>
 
         <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
             <div id="stepPill1" class="setup-step-pill active" onclick="goToSetupStep(1)">1 · Farm</div>
@@ -466,7 +474,7 @@
             </div>
             <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
                 <button class="btn-primary" onclick="saveFarmAndNext()">Save &amp; Continue →</button>
-                <button class="btn-location" onclick="prefillFromSavedLocation()">📍 Use Saved Location</button>
+                <button class="btn-location" onclick="prefillFromSavedLocation()"><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg> Use Saved Location</button>
             </div>
             <div id="farmMsg" style="margin-top:10px; font-size:0.85rem;"></div>
         </div>
@@ -487,7 +495,7 @@
                     </div>
                 </div>
                 <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-                    <button class="btn-success" onclick="addGreenhouse()">➕ Add Greenhouse</button>
+                    <button class="btn-success" onclick="addGreenhouse()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Add Greenhouse</button>
                     <button class="btn-primary" onclick="goToSetupStep(3)">Continue →</button>
                 </div>
                 <div id="ghMsg" style="margin-top:10px; font-size:0.85rem;"></div>
@@ -511,8 +519,8 @@
                     <div><label class="setup-label">Planting date</label><input id="zonePlantDate" type="date" class="setup-input" /></div>
                 </div>
                 <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-                    <button class="btn-success" onclick="addZone()">➕ Add Zone</button>
-                    <button class="btn-primary" onclick="finishSetup()">✅ Finish Setup</button>
+                    <button class="btn-success" onclick="addZone()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Add Zone</button>
+                    <button class="btn-primary" onclick="finishSetup()"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Finish Setup</button>
                 </div>
                 <div id="zoneMsg" style="margin-top:10px; font-size:0.85rem;"></div>
             </div>
@@ -521,10 +529,10 @@
 
     <section id="page-zones" class="page-section">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-            <h3 style="color:var(--emerald-bright);">🌿 Zones</h3>
+            <h3 style="color:var(--emerald-bright);"><svg class="ico" aria-hidden="true"><use href="#i-zones"/></svg> Zones</h3>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button class="btn-success" id="btnAddReading" onclick="openAddReadingModal()">➕ Add Sensor Reading</button>
-                <button class="btn-primary" onclick="loadZones()">🔄 Refresh</button>
+                <button class="btn-success" id="btnAddReading" onclick="openAddReadingModal()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Add Sensor Reading</button>
+                <button class="btn-primary" onclick="loadZones()"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg> Refresh</button>
             </div>
         </div>
         <div id="zonesContainer">
@@ -533,36 +541,36 @@
     </section>
 
     <section id="page-harvest" class="page-section">
-        <h3 style="color:var(--emerald-bright); margin-bottom:16px;">🌾 Predictive Harvest</h3>
+        <h3 style="color:var(--emerald-bright); margin-bottom:16px;"><svg class="ico" aria-hidden="true"><use href="#i-harvest"/></svg> Predictive Harvest</h3>
         <div id="harvestContainer"><div class="card" style="text-align:center; padding:40px;"><div class="spinner"></div></div></div>
     </section>
 
     <section id="page-recommendations" class="page-section">
-        <h3 style="color:var(--emerald-bright); margin-bottom:16px;">🤖 AI Recommendations</h3>
+        <h3 style="color:var(--emerald-bright); margin-bottom:16px;"><svg class="ico" aria-hidden="true"><use href="#i-ai-leaf"/></svg> AI Recommendations</h3>
         <div id="recommendationsContainer"><div class="card" style="text-align:center; padding:40px;"><div class="spinner"></div></div></div>
     </section>
 
     <section id="page-memory" class="page-section">
-        <h3 style="color:var(--emerald-bright); margin-bottom:16px;">🧠 Farm Memory</h3>
+        <h3 style="color:var(--emerald-bright); margin-bottom:16px;"><svg class="ico" aria-hidden="true"><use href="#i-farm-memory"/></svg> Farm Memory</h3>
         <div id="memoryContainer"><div class="card" style="text-align:center; padding:40px;"><div class="spinner"></div></div></div>
     </section>
 
     <section id="page-automation" class="page-section">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-            <h3 style="color:var(--emerald-bright);">⚡ Automation</h3>
-            <button class="btn-primary" onclick="loadAutomation()">🔄 Refresh</button>
+            <h3 style="color:var(--emerald-bright);"><svg class="ico" aria-hidden="true"><use href="#i-automation"/></svg> Automation</h3>
+            <button class="btn-primary" onclick="loadAutomation()"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg> Refresh</button>
         </div>
         <div id="automationStats" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-bottom:16px;"></div>
         <div id="automationZones"></div>
-        <h4 style="color:var(--emerald-bright); margin:24px 0 12px;">📡 Connected Devices</h4>
+        <h4 style="color:var(--emerald-bright); margin:24px 0 12px;"><svg class="ico" aria-hidden="true"><use href="#i-sensor"/></svg> Connected Devices</h4>
         <div id="automationDevices"></div>
-        <h4 style="color:var(--emerald-bright); margin:24px 0 12px;">📜 Recent Activity</h4>
+        <h4 style="color:var(--emerald-bright); margin:24px 0 12px;"><svg class="ico" aria-hidden="true"><use href="#i-activity-log"/></svg> Recent Activity</h4>
         <div id="automationLogs"></div>
     </section>
 
     <section id="page-reports" class="page-section">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-            <h3 style="color:var(--emerald-bright);">📈 Reports</h3>
+            <h3 style="color:var(--emerald-bright);"><svg class="ico" aria-hidden="true"><use href="#i-reports"/></svg> Reports</h3>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <select id="reportZoneSelect" class="setup-input" style="width:auto; min-width:180px;" onchange="loadReportForZone()"></select>
                 <select id="reportTypeSelect" class="setup-input" style="width:auto; min-width:160px;" onchange="loadSensorTrend()">
@@ -576,12 +584,12 @@
                     <option value="30">Last 30 days</option>
                     <option value="90">Last 90 days</option>
                 </select>
-                <button class="btn-primary" onclick="exportReportCsv()">📥 Export CSV</button>
+                <button class="btn-primary" onclick="exportReportCsv()"><svg class="ico" aria-hidden="true"><use href="#i-export"/></svg> Export CSV</button>
             </div>
         </div>
         <div id="reportStats" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); margin-bottom:16px;"></div>
         <div class="card" style="margin-bottom:16px;">
-            <div class="label" style="margin-bottom:10px;">📊 Sensor Trend</div>
+            <div class="label" style="margin-bottom:10px;"><svg class="ico" aria-hidden="true"><use href="#i-reports"/></svg> Sensor Trend</div>
             <canvas id="trendChart" height="100"></canvas>
         </div>
         <div id="reportSummaryContainer"></div>
@@ -589,22 +597,22 @@
 
     <section id="page-admin" class="page-section">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-            <h3 style="color:var(--emerald-bright);">⚙️ Admin</h3>
-            <button class="btn-primary" onclick="loadAdmin()">🔄 Refresh</button>
+            <h3 style="color:var(--emerald-bright);"><svg class="ico" aria-hidden="true"><use href="#i-admin"/></svg> Admin</h3>
+            <button class="btn-primary" onclick="loadAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg> Refresh</button>
         </div>
         <div id="adminStatus" class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); margin-bottom:16px;"></div>
-        <h4 style="color:var(--emerald-bright); margin:20px 0 12px;">📊 Database Tables</h4>
+        <h4 style="color:var(--emerald-bright); margin:20px 0 12px;"><svg class="ico" aria-hidden="true"><use href="#i-reports"/></svg> Database Tables</h4>
         <div id="adminTables" class="card"></div>
-        <h4 style="color:var(--emerald-bright); margin:20px 0 12px;">👥 Operators</h4>
+        <h4 style="color:var(--emerald-bright); margin:20px 0 12px;"><svg class="ico" aria-hidden="true"><use href="#i-user-farmer"/></svg> Operators</h4>
         <div id="adminOperators" class="card"></div>
-        <h4 style="color:var(--danger); margin:20px 0 12px;">⚠️ Danger Zone</h4>
+        <h4 style="color:var(--danger); margin:20px 0 12px;"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> Danger Zone</h4>
         <div class="card" style="border-left:4px solid var(--danger);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                 <div>
                     <div style="font-weight:700;">Wipe your chat history</div>
                     <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Removes all messages for your email. Cannot be undone.</div>
                 </div>
-                <button class="btn-danger" onclick="adminWipeChat()">🗑️ Wipe My Chat</button>
+                <button class="btn-danger" onclick="adminWipeChat()"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Wipe My Chat</button>
             </div>
         </div>
     </section>
@@ -614,7 +622,7 @@
     <div class="card" style="max-width:480px; width:100%; border-left:4px solid var(--emerald-bright);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
             <div class="label">Add Sensor Reading</div>
-            <button class="btn-danger" style="padding:4px 12px;" onclick="closeAddReadingModal()">✕</button>
+            <button class="btn-danger" style="padding:4px 12px;" onclick="closeAddReadingModal()"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <div class="setup-grid">
             <div><label class="setup-label">Zone *</label><select id="readingZoneId" class="setup-input"></select></div>
@@ -632,22 +640,22 @@
             <div><label class="setup-label">Unit</label><input id="readingUnit" class="setup-input" placeholder="leave empty = auto" oninput="this.dataset.autoFilled='0'" /></div>
         </div>
         <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn-primary" onclick="submitReading()">💾 Save Reading</button>
+            <button class="btn-primary" onclick="submitReading()"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> Save Reading</button>
             <button class="btn-danger" onclick="closeAddReadingModal()">Cancel</button>
         </div>
         <div id="readingMsg" style="margin-top:10px; font-size:0.85rem;"></div>
     </div>
 </div>
 
-<button id="aiFab" class="ai-fab" title="Ask AgriAI">🌿</button>
+<button id="aiFab" class="ai-fab" title="Ask AgriAI"><svg class="ico" aria-hidden="true"><use href="#i-ai-leaf"/></svg></button>
 
 <div id="aiChatPanel" class="ai-chat-panel">
     <div class="ai-chat-header">
         <div>
-            <div class="ai-chat-title">🌿 Ask AgriAI</div>
+            <div class="ai-chat-title"><svg class="ico" aria-hidden="true"><use href="#i-ai-leaf"/></svg> Ask AgriAI</div>
             <div id="aiChatContext" class="ai-chat-context">General</div>
         </div>
-        <button type="button" class="ai-chat-close" id="aiCloseBtn">✕</button>
+        <button type="button" class="ai-chat-close" id="aiCloseBtn"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <div id="aiMessages" class="ai-chat-messages">
         <div class="ai-message assistant-message">
@@ -661,6 +669,9 @@
 </div>
 
 <script>
+
+    // Icon helper: ICON('sprout') -> inline <svg> that points at the sprite
+    const ICON = (name, cls = '') => name ? `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>` : '';
     const API_BASE = 'https://wizard-sanitary-halved.ngrok-free.dev';
     const LOCATIONIQ_TOKEN = 'pk.9b8f3e27d74b03f0aa9e4935e604b54a';
     let DEFAULT_ZONE_ID = 2;
@@ -697,25 +708,25 @@
     }
 
     const SOURCE_META = {
-        gemini:   { label: 'Gemini',   emoji: '🤖', color: '#a78bfa' },
-        perenual: { label: 'Perenual', emoji: '🌱', color: '#34d399' },
-        searxng:  { label: 'Web',      emoji: '🌐', color: '#38bdf8' },
-        weather:  { label: 'Weather',  emoji: '🌤️', color: '#22d3ee' },
-        sensors:  { label: 'Sensors',  emoji: '📡', color: '#f87171' }
+        gemini:   { label: 'Gemini',   icon: 'ai-leaf', color: '#a78bfa' },
+        perenual: { label: 'Perenual', icon: 'sprout', color: '#34d399' },
+        searxng:  { label: 'Web',      icon: 'globe', color: '#38bdf8' },
+        weather:  { label: 'Weather',  icon: 'sunlight', color: '#22d3ee' },
+        sensors:  { label: 'Sensors',  icon: 'sensor', color: '#f87171' }
     };
 
     function renderSources(sources) {
         if (!sources || !sources.length) return '';
         return `<div class="ai-sources" style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;">
             ${sources.map(s => {
-                const m = SOURCE_META[s] || { label: s, emoji: '•', color: '#9ca3af' };
+                const m = SOURCE_META[s] || { label: s, icon: '', color: '#9ca3af' };
                 return `<span style="
                     display:inline-flex; align-items:center; gap:4px;
                     padding:2px 8px; border-radius:10px;
                     background:${m.color}22; color:${m.color};
                     border:1px solid ${m.color}55;
                     font-size:0.68rem; font-weight:600; line-height:1.4;
-                ">${m.emoji} ${m.label}</span>`;
+                ">${ICON(m.icon)} ${m.label}</span>`;
             }).join('')}
         </div>`;
     }
@@ -818,8 +829,8 @@
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
         const navItem = document.querySelector(`.nav-item[data-page="${page}"]`);
         if (navItem) navItem.classList.add('active');
-        const titles = { dashboard: '📊 Dashboard', onboarding: '🏗️ Farm Setup', zones: '🌿 Zones', recommendations: '🤖 Recommendations', automation: '⚡ Automation', harvest: '🌾 Harvest', memory: '🧠 Farm Memory', reports: '📈 Reports', admin: '⚙️ Admin' };
-        document.getElementById('pageTitle').textContent = titles[page] || page;
+        const titles = { dashboard: ICON('dashboard') + ' Dashboard', onboarding: ICON('farm-setup') + ' Farm Setup', zones: ICON('zones') + ' Zones', recommendations: ICON('ai-leaf') + ' Recommendations', automation: ICON('automation') + ' Automation', harvest: ICON('harvest') + ' Harvest', memory: ICON('farm-memory') + ' Farm Memory', reports: ICON('reports') + ' Reports', admin: ICON('admin') + ' Admin' };
+        document.getElementById('pageTitle').innerHTML = titles[page] || page;
 
         if (page === 'harvest') loadHarvestData();
         if (page === 'recommendations') loadRecommendations();
@@ -865,7 +876,7 @@
         if (!messages || messages.length === 0) {
             chatMessages.innerHTML = `
                 <div class="chat-message ai">
-                    <div class="sender">🌱 AgriAI</div>
+                    <div class="sender">${ICON('sprout')} AgriAI</div>
                     <div class="content">${currentConversationId ? 'New conversation started. Ask me anything!' : "Hi! I know your farm's location, weather, sensors, and crop stage. Ask me anything — or click New Chat to start fresh."}</div>
                 </div>`;
             return;
@@ -873,7 +884,7 @@
         for (const m of messages) {
             const div = document.createElement('div');
             div.className = `chat-message ${m.sender === 'user' ? 'user' : 'ai'}`;
-            div.innerHTML = `<div class="sender">${m.sender === 'user' ? '👤 You' : '🌱 AgriAI'}</div><div class="content"></div>`;
+            div.innerHTML = `<div class="sender">${m.sender === 'user' ? ICON('user-farmer') + ' You' : ICON('sprout') + ' AgriAI'}</div><div class="content"></div>`;
             div.querySelector('.content').textContent = m.content;
 
             if (m.sender !== 'user' && m.sources && m.sources.length) {
@@ -927,7 +938,7 @@
                             <div style="font-size:0.62rem; color:var(--text-muted); margin-bottom:2px;">${time} · ${c.messageCount} msg</div>
                             ${escapeHtml(c.preview)}
                         </div>
-                        <span class="del" onclick="event.stopPropagation(); deleteConversation('${c.conversationId}')" title="Delete conversation">✕</span>
+                        <span class="del" onclick="event.stopPropagation(); deleteConversation('${c.conversationId}')" title="Delete conversation">${ICON('close')}</span>
                     </div>`;
             }
         }
@@ -960,7 +971,7 @@
         renderChatFromHistory([]);
         renderConversationsList();
         document.getElementById('chatInput').focus();
-        console.log('🆕 Started new conversation:', currentConversationId);
+        console.log('Started new conversation:', currentConversationId);
     }
 
     async function deleteConversation(conversationId) {
@@ -972,11 +983,11 @@
             });
             if (conversationId === currentConversationId) startNewChat();
             await loadConversations();
-        } catch (err) { alert('❌ Failed: ' + err.message); }
+        } catch (err) { alert('Failed: ' + err.message); }
     }
 
     async function clearChatHistory() {
-        if (!confirm('⚠️ Delete ALL your chat history? This cannot be undone.')) return;
+        if (!confirm('Delete ALL your chat history? This cannot be undone.')) return;
         try {
             await fetch(`${API_BASE}/api/chat/history?email=${encodeURIComponent(OPERATOR_EMAIL)}`, {
                 method: 'DELETE',
@@ -987,7 +998,7 @@
             localStorage.removeItem('currentConversationId');
             renderChatFromHistory([]);
             renderConversationsList();
-        } catch (err) { alert('❌ Failed: ' + err.message); }
+        } catch (err) { alert('Failed: ' + err.message); }
     }
 
     async function sendMessage() {
@@ -1030,7 +1041,7 @@
             loadConversations();
         } catch (err) {
             typingIndicator.style.display = 'none';
-            chatHistoryCache.push({ id: Date.now() + 2, sender: 'ai', content: '❌ ' + err.message, sources: [], createdAt: new Date().toISOString() });
+            chatHistoryCache.push({ id: Date.now() + 2, sender: 'ai', content: '' + err.message, sources: [], createdAt: new Date().toISOString() });
             renderChatFromHistory(chatHistoryCache);
         } finally {
             chatInput.disabled = false; sendBtn.disabled = false; chatInput.focus();
@@ -1061,10 +1072,10 @@
     async function sendAIQuestion() {
         const input = document.getElementById('aiQuestion');
         const messages = document.getElementById('aiMessages');
-        if (!input || !messages) { console.warn('⚠️ popup elements missing'); return; }
+        if (!input || !messages) { console.warn('popup elements missing'); return; }
 
         const question = input.value.trim();
-        if (!question) { console.warn('⚠️ empty question'); return; }
+        if (!question) { console.warn('empty question'); return; }
 
         const userDiv = document.createElement('div');
         userDiv.className = 'ai-message user-message';
@@ -1073,7 +1084,7 @@
 
         const loadDiv = document.createElement('div');
         loadDiv.className = 'ai-message assistant-message';
-        loadDiv.textContent = '🌿 AgriAI is thinking...';
+        loadDiv.innerHTML = ICON('ai-leaf') + ' AgriAI is thinking...';
         messages.appendChild(loadDiv);
 
         input.value = '';
@@ -1099,7 +1110,7 @@
             const replyDiv = document.createElement('div');
             replyDiv.className = 'ai-message assistant-message';
             const sourcesHtml = (data.sources && data.sources.length) ? renderSources(data.sources) : '';
-            replyDiv.innerHTML = `🌿 ${escapeHtml(data.reply || 'No response received.')}${sourcesHtml}`;
+            replyDiv.innerHTML = `${ICON('ai-leaf')} ${escapeHtml(data.reply || 'No response received.')}${sourcesHtml}`;
             messages.appendChild(replyDiv);
 
             if (currentConversationId) {
@@ -1123,7 +1134,7 @@
             loadDiv.remove();
             const errDiv = document.createElement('div');
             errDiv.className = 'ai-message assistant-message';
-            errDiv.textContent = '⚠️ ' + err.message;
+            errDiv.innerHTML = ICON('alert') + ' ' + escapeHtml(err.message);
             messages.appendChild(errDiv);
         }
 
@@ -1146,7 +1157,7 @@
 
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
-                console.log('🔘 Send clicked');
+                console.log('Send clicked');
                 sendAIQuestion();
             });
 
@@ -1157,7 +1168,7 @@
                 }
             });
 
-            console.log('✅ AI popup wired | fab:', !!fab, '| btn:', !!btn, '| input:', !!inp);
+            console.log('AI popup wired | fab:', !!fab, '| btn:', !!btn, '| input:', !!inp);
         }
         connect();
     })();
@@ -1188,7 +1199,7 @@
             searchControl = new GeoSearch.GeoSearchControl({
                 provider: provider, style: 'bar', showMarker: false, showPopup: false,
                 autoClose: true, retainZoomLevel: false, animateZoom: true, keepResult: true,
-                searchLabel: '🔍 Search any SA address (street, suburb, town)…'
+                searchLabel: 'Search any SA address (street, suburb, town)…'
             });
             map.addControl(searchControl);
             map.on('geosearch/showlocation', (result) => {
@@ -1266,18 +1277,18 @@
     function useMyLocation() {
         const btn = document.getElementById('useLocationBtn');
         if (!navigator.geolocation) { alert('Geolocation not supported.'); return; }
-        btn.disabled = true; btn.textContent = '📍 Locating…';
+        btn.disabled = true; btn.innerHTML = ICON('location') + ' Locating…';
         navigator.geolocation.getCurrentPosition(
             pos => {
                 currentLat = pos.coords.latitude; currentLng = pos.coords.longitude;
                 if (map && marker) { marker.setLatLng([currentLat, currentLng]); map.setView([currentLat, currentLng], 16); }
                 updateCoordsDisplay(); reverseGeocode(currentLat, currentLng);
-                btn.disabled = false; btn.textContent = '📍 Use My Location';
+                btn.disabled = false; btn.innerHTML = ICON('location') + ' Use My Location';
             },
             err => {
                 const msgs = { 1: 'Permission denied.', 2: 'Position unavailable.', 3: 'Timed out.' };
-                alert('❌ ' + (msgs[err.code] || err.message));
-                btn.disabled = false; btn.textContent = '📍 Use My Location';
+                alert((msgs[err.code] || err.message));
+                btn.disabled = false; btn.innerHTML = ICON('location') + ' Use My Location';
             },
             { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
         );
@@ -1292,8 +1303,8 @@
                     address: selectedAddress || document.getElementById('addressDisplay').textContent.replace('Address: ', '')
                 })
             }, 30000);
-            alert('✅ ' + (data.message || 'Location saved!'));
-        } catch (err) { alert('❌ Error saving location: ' + err.message); }
+            alert((data.message || 'Location saved!'));
+        } catch (err) { alert('Error saving location: ' + err.message); }
     }
 
     let setupState = { farmId: null, greenhouses: [] };
@@ -1323,7 +1334,7 @@
             const data = await apiFetch('/api/harvest/location');
             if (data.latitude != null) {
                 farmDraftCoords = { lat: data.latitude, lng: data.longitude, address: data.address };
-                document.getElementById('farmMsg').innerHTML = `<span style="color:var(--emerald-bright);">📍 Location attached: ${data.address || data.latitude.toFixed(4) + ', ' + data.longitude.toFixed(4)}</span>`;
+                document.getElementById('farmMsg').innerHTML = `<span style="color:var(--emerald-bright);">${ICON('location')} Location attached: ${data.address || data.latitude.toFixed(4) + ', ' + data.longitude.toFixed(4)}</span>`;
             } else {
                 document.getElementById('farmMsg').innerHTML = `<span style="color:var(--warning);">No saved location yet.</span>`;
             }
@@ -1345,7 +1356,7 @@
         try {
             const data = await apiFetch('/api/setup/farm', { method: 'POST', body: JSON.stringify(payload) });
             setupState.farmId = data.farmId;
-            document.getElementById('farmMsg').innerHTML = `<span style="color:var(--emerald-bright);">✅ ${data.message || 'Farm saved'}</span>`;
+            document.getElementById('farmMsg').innerHTML = `<span style="color:var(--emerald-bright);">${ICON('check')} ${data.message || 'Farm saved'}</span>`;
             goToSetupStep(2);
         } catch (err) { document.getElementById('farmMsg').innerHTML = `<span style="color:var(--danger);">${err.message}</span>`; }
     }
@@ -1361,7 +1372,7 @@
                 el.innerHTML = list.map(g => `
                     <div class="setup-item">
                         <div>
-                            <div class="name">🏠 ${g.name}</div>
+                            <div class="name">${ICON('greenhouse')} ${g.name}</div>
                             <div class="meta">${g.length ?? '?'}m × ${g.width ?? '?'}m · ${g.climateControl} · ${g.irrigationSystem} · ${g.zoneCount} zone(s)</div>
                         </div>
                         <button class="delete" onclick="removeGreenhouse(${g.id})">Delete</button>
@@ -1385,7 +1396,7 @@
         };
         try {
             const data = await apiFetch('/api/setup/greenhouse', { method: 'POST', body: JSON.stringify(payload) });
-            document.getElementById('ghMsg').innerHTML = `<span style="color:var(--emerald-bright);">✅ ${data.message || 'Added'}</span>`;
+            document.getElementById('ghMsg').innerHTML = `<span style="color:var(--emerald-bright);">${ICON('check')} ${data.message || 'Added'}</span>`;
             document.getElementById('ghName').value = ''; document.getElementById('ghLength').value = ''; document.getElementById('ghWidth').value = '';
             await loadGreenhouses();
         } catch (err) { document.getElementById('ghMsg').innerHTML = `<span style="color:var(--danger);">${err.message}</span>`; }
@@ -1394,7 +1405,7 @@
     async function removeGreenhouse(id) {
         if (!confirm('Delete this greenhouse?')) return;
         try { await apiFetch(`/api/setup/greenhouse/${id}`, { method: 'DELETE' }); await loadGreenhouses(); }
-        catch (err) { alert('❌ ' + err.message); }
+        catch (err) { alert(err.message); }
     }
 
     async function loadZoneView() {
@@ -1410,13 +1421,13 @@
             try { zones = await apiFetch(`/api/setup/greenhouse/${gh.id}/zones`); } catch (e) { console.warn(e.message); }
             html += `
                 <div style="margin-bottom:14px;">
-                    <div style="font-weight:700; color:var(--emerald-bright); margin-bottom:6px;">🏠 ${gh.name}</div>
+                    <div style="font-weight:700; color:var(--emerald-bright); margin-bottom:6px;">${ICON('greenhouse')} ${gh.name}</div>
                     ${zones.length === 0
                         ? `<div style="font-size:0.8rem; color:var(--text-muted); padding-left:10px;">No zones yet.</div>`
                         : zones.map(z => `
                             <div class="setup-item">
                                 <div>
-                                    <div class="name">🌿 ${z.name} — ${z.crop}</div>
+                                    <div class="name">${ICON('zones')} ${z.name} — ${z.crop}</div>
                                     <div class="meta">${z.growthStage} · Area ${z.area ?? '?'} m² · Planted ${z.plantingDate ? new Date(z.plantingDate).toLocaleDateString() : '—'}</div>
                                 </div>
                                 <button class="delete" onclick="removeZone(${z.id})">Delete</button>
@@ -1441,7 +1452,7 @@
         };
         try {
             const data = await apiFetch('/api/setup/zone', { method: 'POST', body: JSON.stringify(payload) });
-            document.getElementById('zoneMsg').innerHTML = `<span style="color:var(--emerald-bright);">✅ ${data.message || 'Added'}</span>`;
+            document.getElementById('zoneMsg').innerHTML = `<span style="color:var(--emerald-bright);">${ICON('check')} ${data.message || 'Added'}</span>`;
             document.getElementById('zoneName').value = ''; document.getElementById('zoneArea').value = ''; document.getElementById('zoneCrop').value = ''; document.getElementById('zonePlantDate').value = '';
             await loadZoneView();
         } catch (err) { document.getElementById('zoneMsg').innerHTML = `<span style="color:var(--danger);">${err.message}</span>`; }
@@ -1450,7 +1461,7 @@
     async function removeZone(id) {
         if (!confirm('Delete this zone?')) return;
         try { await apiFetch(`/api/setup/zone/${id}`, { method: 'DELETE' }); await loadZoneView(); }
-        catch (err) { alert('❌ ' + err.message); }
+        catch (err) { alert(err.message); }
     }
 
     async function finishSetup() {
@@ -1460,7 +1471,7 @@
                 document.getElementById('zoneMsg').innerHTML = `<span style="color:var(--warning);">Add at least one zone.</span>`;
                 return;
             }
-            alert('🎉 Farm setup complete!');
+            alert('Farm setup complete!');
             navigate('dashboard');
             loadDashboardData();
         } catch (err) { document.getElementById('zoneMsg').innerHTML = `<span style="color:var(--danger);">${err.message}</span>`; }
@@ -1476,9 +1487,9 @@
             zonesCache = data.zones || [];
             if (zonesCache.length === 0) {
                 container.innerHTML = `<div class="card" style="text-align:center; padding:40px;">
-                    <div style="font-size:2rem; margin-bottom:8px;">🌱</div>
+                    <div style="margin-bottom:8px;">${ICON('sprout','ico-lg')}</div>
                     <p style="color:var(--text-muted); margin-bottom:14px;">No zones yet.</p>
-                    <button class="btn-primary" onclick="navigate('onboarding')">🏗️ Go to Farm Setup</button>
+                    <button class="btn-primary" onclick="navigate('onboarding')">${ICON('farm-setup')} Go to Farm Setup</button>
                 </div>`;
                 return;
             }
@@ -1498,7 +1509,7 @@
             for (const gh of zonesCache) {
                 html += `<div style="margin-bottom:20px;">
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
-                        <h4 style="color:var(--emerald-bright); font-size:1rem;">🏠 ${gh.greenhouseName}</h4>
+                        <h4 style="color:var(--emerald-bright); font-size:1rem;">${ICON('greenhouse')} ${gh.greenhouseName}</h4>
                         <span style="font-size:0.72rem; color:var(--text-muted);">${gh.length ?? '?'}m × ${gh.width ?? '?'}m · ${gh.climateControl} · ${gh.irrigationSystem}</span>
                     </div>`;
                 if (gh.zones.length === 0) {
@@ -1512,7 +1523,7 @@
             }
             container.innerHTML = html;
         } catch (err) {
-            container.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">❌ ${err.message}</p></div>`;
+            container.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">${ICON('alert')} ${err.message}</p></div>`;
         }
     }
 
@@ -1520,7 +1531,7 @@
         const hc = z.healthScore >= 80 ? 'var(--emerald-bright)' : z.healthScore >= 50 ? 'var(--warning)' : 'var(--danger)';
         const hl = z.healthScore >= 80 ? 'Healthy' : z.healthScore >= 50 ? 'Watch' : 'Alert';
         const pills = Object.entries(z.latestReadings || {}).map(([type, r]) => {
-            const icon = { Temperature: '🌡️', Humidity: '💧', SoilMoisture: '🌱', pH: '⚗️', Light: '☀️', CO2: '🫧' }[type] || '📊';
+            const icon = { Temperature: ICON('temperature'), Humidity: ICON('humidity'), SoilMoisture: ICON('soil-moisture'), pH: ICON('ph-nutrients'), Light: ICON('sunlight'), CO2: ICON('co2-air') }[type] || ICON('reports');
             return `<div style="display:flex; align-items:center; gap:5px; padding:5px 10px; background:rgba(0,0,0,0.3); border-radius:8px; font-size:0.75rem;">
                 <span>${icon}</span><span style="color:var(--text-muted);">${type}:</span>
                 <strong style="color:var(--emerald-bright);">${r.value}${r.unit}</strong></div>`;
@@ -1531,7 +1542,7 @@
         return `<div class="card" style="border-left:4px solid ${hc};">
             <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
                 <div>
-                    <div style="font-size:1.05rem; font-weight:700;">🌿 ${z.name}</div>
+                    <div style="font-size:1.05rem; font-weight:700;">${ICON('zones')} ${z.name}</div>
                     <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${z.crop || '?'} · ${z.growthStage || '?'} · ${z.area ?? '?'} m²</div>
                 </div>
                 <div style="text-align:right;">
@@ -1545,10 +1556,10 @@
                 ${z.plantingDate ? ` · Planted: ${new Date(z.plantingDate).toLocaleDateString()}` : ''}
             </div>
             <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-                <button class="btn-primary" style="padding:8px 16px; font-size:0.8rem;" onclick="showZoneDetails(${z.id})">📊 Details</button>
-                <button class="btn-success" style="padding:8px 16px; font-size:0.8rem;" onclick="openAddReadingFor(${z.id})">➕ Add Reading</button>
-                <button class="btn-primary" style="padding:8px 16px; font-size:0.8rem;" onclick="askAI('${safeLabel}')">🤖 Ask AI</button>
-                <button class="btn-danger" style="padding:8px 16px; font-size:0.8rem;" onclick="deleteZoneFromZones(${z.id})">🗑️ Delete</button>
+                <button class="btn-primary" style="padding:8px 16px; font-size:0.8rem;" onclick="showZoneDetails(${z.id})">${ICON('reports')} Details</button>
+                <button class="btn-success" style="padding:8px 16px; font-size:0.8rem;" onclick="openAddReadingFor(${z.id})">${ICON('plus')} Add Reading</button>
+                <button class="btn-primary" style="padding:8px 16px; font-size:0.8rem;" onclick="askAI('${safeLabel}')">${ICON('ai-leaf')} Ask AI</button>
+                <button class="btn-danger" style="padding:8px 16px; font-size:0.8rem;" onclick="deleteZoneFromZones(${z.id})">${ICON('trash')} Delete</button>
             </div>
         </div>`;
     }
@@ -1558,13 +1569,13 @@
             const z = await apiFetch(`/api/zones/${zoneId}`);
             const readingLines = (z.latestReadings || []).map(r => `  · ${r.type}: ${r.value}${r.unit}  (${new Date(r.timestamp).toLocaleString()})`).join('\n') || '  (none)';
             alert(`Zone: ${z.name}\nGreenhouse: ${z.greenhouseName}\nCrop: ${z.crop} (${z.growthStage})\nArea: ${z.area} m²\nPlanted: ${z.plantingDate ? new Date(z.plantingDate).toLocaleDateString() : '—'}\nTotal readings: ${z.totalReadings}\n\nLatest:\n${readingLines}`);
-        } catch (err) { alert('❌ ' + err.message); }
+        } catch (err) { alert(err.message); }
     }
 
     async function deleteZoneFromZones(zoneId) {
         if (!confirm('Delete this zone?')) return;
         try { await apiFetch(`/api/setup/zone/${zoneId}`, { method: 'DELETE' }); loadZones(); }
-        catch (err) { alert('❌ ' + err.message); }
+        catch (err) { alert(err.message); }
     }
 
     async function openAddReadingModal() {
@@ -1604,7 +1615,7 @@
         }
         try {
             const data = await apiFetch(`/api/zones/${zoneId}/readings`, { method: 'POST', body: JSON.stringify({ type, value, unit: unit || null }) });
-            document.getElementById('readingMsg').innerHTML = `<span style="color:var(--emerald-bright);">✅ ${data.message}</span>`;
+            document.getElementById('readingMsg').innerHTML = `<span style="color:var(--emerald-bright);">${ICON('check')} ${data.message}</span>`;
             setTimeout(() => { closeAddReadingModal(); loadZones(); }, 700);
         } catch (err) { document.getElementById('readingMsg').innerHTML = `<span style="color:var(--danger);">${err.message}</span>`; }
     }
@@ -1617,16 +1628,16 @@
             c.innerHTML = `<div class="card" style="border-left:4px solid var(--emerald-bright);">
                 <h4>${data.zoneName} — ${data.cropName}</h4>
                 <div style="display:flex; gap:20px; flex-wrap:wrap; font-size:0.9rem; color:var(--text-muted); margin-top:8px;">
-                    <span>🌱 Growth: <strong style="color:var(--emerald-bright);">${data.growthPercent}%</strong></span>
-                    <span>⏳ Harvest in: <strong>${data.daysToHarvest} days</strong></span>
-                    <span>📦 Yield: <strong>${data.estimatedYieldKg} kg</strong></span>
-                    <span>🎯 Confidence: <strong>${data.confidence}%</strong></span>
+                    <span>${ICON('sprout')} Growth: <strong style="color:var(--emerald-bright);">${data.growthPercent}%</strong></span>
+                    <span>${ICON('time-to-harvest')} Harvest in: <strong>${data.daysToHarvest} days</strong></span>
+                    <span>${ICON('yield')} Yield: <strong>${data.estimatedYieldKg} kg</strong></span>
+                    <span>${ICON('confidence')} Confidence: <strong>${data.confidence}%</strong></span>
                 </div>
                 <div style="margin-top:14px;">
-                    <button class="btn-primary" onclick="askAI('${safeLabel}')">🤖 Ask about this harvest</button>
+                    <button class="btn-primary" onclick="askAI('${safeLabel}')">${ICON('ai-leaf')} Ask about this harvest</button>
                 </div>
             </div>`;
-        } catch (err) { c.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">❌ ${err.message}</p></div>`; }
+        } catch (err) { c.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">${ICON('alert')} ${err.message}</p></div>`; }
     }
 
     async function loadRecommendations() {
@@ -1635,7 +1646,7 @@
             const recs = await apiFetch('/api/recommendation/pending');
             document.getElementById('recBadge').textContent = recs.length;
             if (recs.length === 0) {
-                c.innerHTML = `<div class="card" style="text-align:center; padding:30px;"><p style="color:var(--text-muted);">✅ No pending recommendations.</p></div>`;
+                c.innerHTML = `<div class="card" style="text-align:center; padding:30px;"><p style="color:var(--text-muted);">${ICON('check')} No pending recommendations.</p></div>`;
                 return;
             }
             c.innerHTML = recs.map(rec => {
@@ -1644,26 +1655,26 @@
                 <div class="rec-card">
                     <div class="rec-header"><span class="rec-title">${rec.title || 'Recommendation'}</span><span class="rec-confidence">Confidence: ${rec.confidence || 0}%</span></div>
                     <div style="font-size:0.85rem; color:var(--text-muted);">${rec.description || ''}</div>
-                    ${rec.evidence && rec.evidence.length > 0 ? `<div class="rec-evidence"><strong>📊 Evidence:</strong> ${rec.evidence.join(' · ')}</div>` : ''}
+                    ${rec.evidence && rec.evidence.length > 0 ? `<div class="rec-evidence"><strong>${ICON('reports')} Evidence:</strong> ${rec.evidence.join(' · ')}</div>` : ''}
                     <div class="rec-actions">
-                        <button class="btn-success" onclick="approveRec(${rec.id})">✅ Approve</button>
-                        <button class="btn-danger" onclick="rejectRec(${rec.id})">❌ Reject</button>
-                        <button class="btn-primary" onclick="askAI('${safeLabel}')">🤖 Ask AI</button>
+                        <button class="btn-success" onclick="approveRec(${rec.id})">${ICON('check')} Approve</button>
+                        <button class="btn-danger" onclick="rejectRec(${rec.id})">${ICON('close')} Reject</button>
+                        <button class="btn-primary" onclick="askAI('${safeLabel}')">${ICON('ai-leaf')} Ask AI</button>
                     </div>
                 </div>`;
             }).join('');
-        } catch (err) { c.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">❌ ${err.message}</p></div>`; }
+        } catch (err) { c.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">${ICON('alert')} ${err.message}</p></div>`; }
     }
 
     async function approveRec(id) {
         if (!confirm('Approve #' + id + '?')) return;
         try { await apiFetch(`/api/recommendation/approve/${id}`, { method: 'POST' }); loadRecommendations(); }
-        catch (e) { alert('❌ ' + e.message); }
+        catch (e) { alert(e.message); }
     }
     async function rejectRec(id) {
         if (!confirm('Reject #' + id + '?')) return;
         try { await apiFetch(`/api/recommendation/reject/${id}`, { method: 'POST' }); loadRecommendations(); }
-        catch (e) { alert('❌ ' + e.message); }
+        catch (e) { alert(e.message); }
     }
 
     async function loadFarmMemory() {
@@ -1671,7 +1682,7 @@
         try {
             const memories = await apiFetch(`/api/recommendation/memory/${DEFAULT_ZONE_ID}`);
             if (memories.length === 0) {
-                c.innerHTML = `<div class="card" style="text-align:center; padding:30px;"><p style="color:var(--text-muted);">🧠 No farm memory yet.</p></div>`;
+                c.innerHTML = `<div class="card" style="text-align:center; padding:30px;"><p style="color:var(--text-muted);">${ICON('farm-memory')} No farm memory yet.</p></div>`;
                 return;
             }
             c.innerHTML = `<div class="card"><table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
@@ -1685,7 +1696,7 @@
                     <td style="padding:8px;">${m.userQuery || '-'}</td>
                     <td style="padding:8px; color:var(--text-muted);">${m.aiSummary || '-'}</td>
                 </tr>`).join('')}</tbody></table></div>`;
-        } catch (err) { c.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">❌ ${err.message}</p></div>`; }
+        } catch (err) { c.innerHTML = `<div class="card" style="border-left:4px solid var(--danger);"><p style="color:var(--danger);">${ICON('alert')} ${err.message}</p></div>`; }
     }
 
     async function loadAutomation() {
@@ -1710,7 +1721,7 @@
                 zonesEl.innerHTML = data.zones.map(z => `
                     <div class="card" style="margin-bottom:12px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <div style="font-weight:700; color:var(--emerald-bright);">🌿 ${z.zoneName}</div>
+                            <div style="font-weight:700; color:var(--emerald-bright);">${ICON('zones')} ${z.zoneName}</div>
                             <div style="font-size:0.75rem; color:var(--text-muted);">${z.crop || ''}</div>
                         </div>
                         ${z.actuators.length === 0
@@ -1723,7 +1734,7 @@
                                     </div>
                                     <button class="btn-${a.isOn ? 'danger' : 'success'}" style="padding:6px 14px; font-size:0.8rem; min-width:80px;"
                                         onclick="toggleActuator(${a.id})">
-                                        ${a.isOn ? '🟢 ON' : '⚪ OFF'}
+                                        ${a.isOn ? '<span class="dot on"></span>ON' : '<span class="dot off"></span>OFF'}
                                     </button>
                                 </div>`).join('')}
                     </div>`).join('');
@@ -1771,7 +1782,7 @@
                 </table></div>`;
             }
         } catch (err) {
-            statsEl.innerHTML = `<div class="card" style="grid-column:1/-1;border-left:4px solid var(--danger);"><p style="color:var(--danger);">❌ ${err.message}</p></div>`;
+            statsEl.innerHTML = `<div class="card" style="grid-column:1/-1;border-left:4px solid var(--danger);"><p style="color:var(--danger);">${ICON('alert')} ${err.message}</p></div>`;
         }
     }
 
@@ -1780,7 +1791,7 @@
             await apiFetch(`/api/automation/actuator/${id}/toggle`, { method: 'POST' });
             loadAutomation();
         } catch (err) {
-            alert('❌ ' + err.message);
+            alert(err.message);
         }
     }
 
@@ -1912,17 +1923,17 @@
                 </table>
             `;
         } catch (err) {
-            statusEl.innerHTML = `<div class="card" style="grid-column:1/-1; border-left:4px solid var(--danger);"><p style="color:var(--danger);">❌ ${err.message}</p></div>`;
+            statusEl.innerHTML = `<div class="card" style="grid-column:1/-1; border-left:4px solid var(--danger);"><p style="color:var(--danger);">${ICON('alert')} ${err.message}</p></div>`;
         }
     }
 
     async function adminWipeChat() {
-        if (!confirm('⚠️ Delete ALL your chat history? This cannot be undone.')) return;
+        if (!confirm('Delete ALL your chat history? This cannot be undone.')) return;
         try {
             const data = await apiFetch(`/api/admin/chat?email=${encodeURIComponent(OPERATOR_EMAIL)}`, { method: 'DELETE' });
-            alert('✅ ' + data.message);
+            alert(data.message);
             loadConversations();
-        } catch (err) { alert('❌ ' + err.message); }
+        } catch (err) { alert(err.message); }
     }
 
     async function loadDashboardData() {
@@ -1962,7 +1973,7 @@
                 el.textContent = data.reply || 'No briefing.';
                 document.getElementById('briefingTime').textContent = new Date().toLocaleTimeString();
             } catch (err) {
-                el.textContent = '⚠️ ' + err.message;
+                el.innerHTML = ICON('alert') + ' ' + escapeHtml(err.message);
                 document.getElementById('briefingTime').textContent = new Date().toLocaleTimeString();
             }
         })();
@@ -2008,7 +2019,7 @@
         }
     })();
 
-    console.log('🌱 AgriAI loaded | User:', OPERATOR_EMAIL, '| Conversation:', currentConversationId);
+    console.log('AgriAI loaded | User:', OPERATOR_EMAIL, '| Conversation:', currentConversationId);
 </script>
 </body>
 </html>
