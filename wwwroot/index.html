@@ -331,14 +331,18 @@
         }
         .msg-error { color: #f87171; text-shadow: 0 0 10px rgba(248,113,113,0.4); }
         .msg-success { color: var(--emerald-bright); text-shadow: 0 0 10px rgba(52,211,153,0.4); }
+
+        /* ---- AgriAI icon system ---- */
+        .ico { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.2em; flex: none; }
     </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="url(#g-email)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-email" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-email)" fill-opacity=".22" d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol><symbol id="i-harvest" viewBox="0 0 24 24" fill="none" stroke="url(#g-harvest)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-harvest" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-harvest)" fill-opacity=".22" d="M12 9c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 9c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5zM12 14c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 14c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5z"/><path fill="url(#g-harvest)" fill-opacity=".22" d="M12 2.5c1.2 1.2 1.2 3 0 4.5-1.2-1.5-1.2-3.3 0-4.5z"/><path d="M12 21V9"/></symbol><symbol id="i-password" viewBox="0 0 24 24" fill="none" stroke="url(#g-password)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-password" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-password)" fill-opacity=".22" d="M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 19v-3.5M12 16c0-1.2-.8-2-2-2 0 1.2.8 2 2 2zM12 16c0-1.2.8-2 2-2 0 1.2-.8 2-2 2z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="url(#g-phone)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-phone" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><rect fill="url(#g-phone)" fill-opacity=".22" x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol><symbol id="i-role-shield" viewBox="0 0 24 24" fill="none" stroke="url(#g-role-shield)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-role-shield" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-role-shield)" fill-opacity=".22" d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 14c0-3 1.7-5 6-5 0 3-1.7 5-6 5zM9 14l3.5-3"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="url(#g-sprout)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-sprout" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-sprout)" fill-opacity=".22" d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path fill="url(#g-sprout)" fill-opacity=".22" d="M12 14c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/><path d="M12 21v-9M7 21h10"/></symbol><symbol id="i-user-farmer" viewBox="0 0 24 24" fill="none" stroke="url(#g-user-farmer)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-user-farmer" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-user-farmer)" fill-opacity=".22" d="M2.5 14c0 2 4.3 3.5 9.5 3.5s9.5-1.5 9.5-3.5c0-1-1.7-1.5-4.5-1.5H7C4.2 12.5 2.5 13 2.5 14z"/><path d="M7 12.5C7 8 8.5 5.5 12 5.5s5 2.5 5 7M7.2 10.5h9.6"/></symbol></svg>
 
     <!-- ===== BACKGROUND ===== -->
     <div class="agri-bg-canvas" id="bgCanvas"></div>
-    <div class="bg-plant-silhouette plant-left">🌿</div>
-    <div class="bg-plant-silhouette plant-right">🌳</div>
+    <div class="bg-plant-silhouette plant-left"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+    <div class="bg-plant-silhouette plant-right"><svg class="ico" aria-hidden="true"><use href="#i-harvest"/></svg></div>
     <div class="bg-grid-overlay"></div>
 
     <div class="auth-wrapper">
@@ -348,7 +352,7 @@
                     <div class="telemetry-dot"></div>
                     <span>AUTONOMOUS MATRIX ONLINE</span>
                 </div>
-                <div><span class="brand-icon">🌱</span></div>
+                <div><span class="brand-icon"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></span></div>
                 <h1>AgriAI</h1>
                 <p>Autonomous Greenhouse Intelligence</p>
                 <div class="copyright-tag">©2026 AgriAI Systems. All Rights Reserved.</div>
@@ -362,11 +366,11 @@
             <!-- ===== LOGIN PANE ===== -->
             <div id="login-pane" class="form-pane active">
                 <div class="form-group">
-                    <label><span>🌿 Operator Email</span></label>
+                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg> Operator Email</span></label>
                     <input type="email" id="login-email" placeholder="operator@agriai.internal" />
                 </div>
                 <div class="form-group">
-                    <label><span>🔒 Password Key</span></label>
+                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-password"/></svg> Password Key</span></label>
                     <input type="password" id="login-pass" placeholder="••••••••••••" />
                 </div>
                 <div class="forgot-link-container">
@@ -378,19 +382,19 @@
             <!-- ===== REGISTER PANE ===== -->
             <div id="register-pane" class="form-pane">
                 <div class="form-group">
-                    <label><span>👤 Full Name</span></label>
+                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-user-farmer"/></svg> Full Name</span></label>
                     <input type="text" id="reg-name" placeholder="e.g. Alex Morgan" />
                 </div>
                 <div class="form-group">
-                    <label><span>🌿 Operator Email</span></label>
+                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg> Operator Email</span></label>
                     <input type="email" id="reg-email" placeholder="operator@agriai.internal" />
                 </div>
                 <div class="form-group">
-                    <label><span>📱 Mobile Phone</span></label>
+                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Mobile Phone</span></label>
                     <input type="tel" id="reg-phone" placeholder="+27 82 123 4567" />
                 </div>
                 <div class="form-group">
-                    <label><span>🛡️ System Role</span></label>
+                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-role-shield"/></svg> System Role</span></label>
                     <select id="reg-role">
                         <option value="Owner">Owner</option>
                         <option value="Manager">Manager</option>
@@ -401,11 +405,11 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label><span>🔒 Password</span></label>
+                        <label><span><svg class="ico" aria-hidden="true"><use href="#i-password"/></svg> Password</span></label>
                         <input type="password" id="reg-pass" placeholder="••••••••••••" />
                     </div>
                     <div class="form-group">
-                        <label><span>🔒 Confirm</span></label>
+                        <label><span><svg class="ico" aria-hidden="true"><use href="#i-password"/></svg> Confirm</span></label>
                         <input type="password" id="reg-confirm-pass" placeholder="••••••••••••" />
                     </div>
                 </div>
@@ -415,7 +419,7 @@
             <!-- ===== FORGOT PASSWORD PANE ===== -->
             <div id="forgot-pane" class="form-pane">
                 <div class="form-group">
-                    <label><span>🌿 Recovery Email</span></label>
+                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg> Recovery Email</span></label>
                     <input type="email" id="forgot-email" placeholder="operator@agriai.internal" />
                 </div>
                 <button class="action-btn" onclick="executeForgotPassword()">Dispatch Reset Link</button>
