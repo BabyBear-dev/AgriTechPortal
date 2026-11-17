@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriTech · Autonomous Greenhouse Intelligence</title>
+
     <style>
-        /* ===== ROOT VARIABLES (consistent with dashboard) ===== */
         :root {
             --bg-deep: #020617;
             --card-bg: rgba(6, 13, 26, 0.85);
@@ -19,7 +21,12 @@
             --warning: #f59e0b;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
 
         body {
             background-color: var(--bg-deep);
@@ -33,7 +40,8 @@
             overflow-x: hidden;
         }
 
-        /* ===== BACKGROUND EFFECTS ===== */
+        /* BACKGROUND */
+
         .agri-bg-canvas {
             position: fixed;
             inset: 0;
@@ -47,7 +55,7 @@
         }
 
         .bg-plant-silhouette {
-            position: absolute;
+            position: fixed;
             bottom: -20px;
             opacity: 0.14;
             font-size: clamp(9rem, 22vw, 17rem);
@@ -55,13 +63,26 @@
             user-select: none;
             z-index: -2;
             animation: swayPlant 9s ease-in-out infinite alternate;
+            pointer-events: none;
         }
-        .plant-left { left: -40px; }
-        .plant-right { right: -40px; animation-delay: -4.5s; }
+
+        .plant-left {
+            left: -40px;
+        }
+
+        .plant-right {
+            right: -40px;
+            animation-delay: -4.5s;
+        }
 
         @keyframes swayPlant {
-            0% { transform: rotate(-3deg) scale(1); }
-            100% { transform: rotate(3deg) scale(1.06); }
+            0% {
+                transform: rotate(-3deg) scale(1);
+            }
+
+            100% {
+                transform: rotate(3deg) scale(1.06);
+            }
         }
 
         .floating-particle {
@@ -72,11 +93,21 @@
             box-shadow: 0 0 12px #34d399;
             animation: floatUp 12s infinite linear;
         }
+
         @keyframes floatUp {
-            0% { transform: translateY(105vh) scale(0.4); opacity: 0; }
-            20% { opacity: 0.9; }
-            80% { opacity: 0.9; }
-            100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+            0% {
+                transform: translateY(105vh) scale(0.4);
+                opacity: 0;
+            }
+
+            20%, 80% {
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.4);
+                opacity: 0;
+            }
         }
 
         .bg-grid-overlay {
@@ -88,9 +119,11 @@
             background-size: 45px 45px;
             z-index: -1;
             backdrop-filter: blur(3px);
+            pointer-events: none;
         }
 
-        /* ===== AUTH CARD ===== */
+        /* AUTH CARD */
+
         .auth-wrapper {
             width: 100%;
             max-width: 480px;
@@ -124,6 +157,8 @@
             box-shadow: 0 0 20px var(--emerald-bright);
         }
 
+        /* HEADER */
+
         .brand-header {
             text-align: center;
             margin-bottom: 20px;
@@ -143,6 +178,7 @@
             font-weight: 600;
             letter-spacing: 0.5px;
         }
+
         .telemetry-dot {
             width: 6px;
             height: 6px;
@@ -151,9 +187,17 @@
             box-shadow: 0 0 8px var(--emerald-bright);
             animation: pulseDot 2s infinite;
         }
+
         @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
         }
 
         .brand-icon {
@@ -163,9 +207,17 @@
             filter: drop-shadow(0 0 20px rgba(52,211,153,0.8));
             animation: pulseGlow 3s ease-in-out infinite;
         }
+
         @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(52,211,153,0.6)); }
-            50% { transform: scale(1.08); filter: drop-shadow(0 0 26px rgba(52,211,153,1)); }
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 12px rgba(52,211,153,0.6));
+            }
+
+            50% {
+                transform: scale(1.08);
+                filter: drop-shadow(0 0 26px rgba(52,211,153,1));
+            }
         }
 
         .brand-header h1 {
@@ -189,7 +241,8 @@
             font-weight: 500;
         }
 
-        /* ===== TABS ===== */
+        /* TABS */
+
         .nav-tabs {
             display: flex;
             background: rgba(2,6,23,0.85);
@@ -199,6 +252,7 @@
             border: 1px solid rgba(52,211,153,0.2);
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.6);
         }
+
         .tab {
             flex: 1;
             text-align: center;
@@ -210,6 +264,7 @@
             border-radius: 10px;
             transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
         }
+
         .tab.active {
             background: linear-gradient(135deg, #059669, #10b981);
             color: #ffffff;
@@ -217,17 +272,33 @@
             text-shadow: 0 0 10px rgba(255,255,255,0.4);
         }
 
-        /* ===== FORMS ===== */
-        .form-pane { display: none; }
-        .form-pane.active { display: block; animation: fadeIn 0.35s cubic-bezier(0.16,1,0.3,1); }
+        /* FORMS */
+
+        .form-pane {
+            display: none;
+        }
+
+        .form-pane.active {
+            display: block;
+            animation: fadeIn 0.35s cubic-bezier(0.16,1,0.3,1);
+        }
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .form-group {
             margin-bottom: 14px;
         }
+
         .form-group label {
             display: flex;
             justify-content: space-between;
@@ -240,6 +311,7 @@
             letter-spacing: 0.8px;
             text-shadow: 0 0 8px rgba(52,211,153,0.3);
         }
+
         .form-group input,
         .form-group select {
             width: 100%;
@@ -252,6 +324,7 @@
             transition: all 0.3s ease;
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
         }
+
         .form-group input:focus,
         .form-group select:focus {
             outline: none;
@@ -259,17 +332,27 @@
             box-shadow: 0 0 0 4px var(--emerald-glow), inset 0 2px 4px rgba(0,0,0,0.5);
             background: rgba(2,6,23,0.98);
         }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
         .form-row {
             display: flex;
             gap: 10px;
         }
-        .form-row .form-group { flex: 1; }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 0;
+        }
 
         .forgot-link-container {
             text-align: right;
             margin-top: -4px;
             margin-bottom: 14px;
         }
+
         .forgot-link-container a {
             color: var(--emerald-bright);
             font-size: 0.78rem;
@@ -278,10 +361,80 @@
             transition: text-shadow 0.2s ease;
             cursor: pointer;
         }
+
         .forgot-link-container a:hover {
             text-shadow: 0 0 8px var(--emerald-bright);
             text-decoration: underline;
         }
+
+        /* PASSWORD SHOW/HIDE */
+
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-input-wrapper input {
+            padding-right: 48px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 27px;
+            height: 27px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            cursor: pointer;
+            z-index: 2;
+            opacity: 0.95;
+        }
+
+        .password-toggle:hover {
+            color: #ffffff;
+            opacity: 1;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.6));
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid var(--emerald-bright);
+            border-radius: 5px;
+        }
+
+        .password-toggle svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .password-toggle .eye-off {
+            display: none;
+        }
+
+        .password-toggle[aria-pressed="true"] .eye-open {
+            display: none;
+        }
+
+        .password-toggle[aria-pressed="true"] .eye-off {
+            display: block;
+        }
+
+        .password-hint {
+            margin-top: 7px;
+        }
+
+        /* BUTTONS */
 
         .action-btn {
             width: 100%;
@@ -297,13 +450,15 @@
             box-shadow: 0 6px 22px var(--emerald-glow);
             margin-top: 4px;
             text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-            border: 1px solid rgba(110,231,183,0.4);
+            outline: 1px solid rgba(110,231,183,0.4);
         }
+
         .action-btn:hover {
             background: linear-gradient(135deg, #047857, #059669);
             transform: translateY(-2px);
             box-shadow: 0 8px 28px rgba(16,185,129,0.6);
         }
+
         .action-btn:disabled {
             opacity: 0.6;
             cursor: not-allowed;
@@ -317,6 +472,7 @@
             margin-top: 10px;
             box-shadow: none;
         }
+
         .secondary-action-btn:hover {
             background: rgba(52,211,153,0.08);
             color: var(--text-main);
@@ -329,72 +485,356 @@
             min-height: 18px;
             font-weight: 600;
         }
-        .msg-error { color: #f87171; text-shadow: 0 0 10px rgba(248,113,113,0.4); }
-        .msg-success { color: var(--emerald-bright); text-shadow: 0 0 10px rgba(52,211,153,0.4); }
 
-        /* ---- AgriAI icon system ---- */
-        .ico { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.2em; flex: none; }
+        .msg-error {
+            color: #f87171;
+            text-shadow: 0 0 10px rgba(248,113,113,0.4);
+        }
+
+        .msg-success {
+            color: var(--emerald-bright);
+            text-shadow: 0 0 10px rgba(52,211,153,0.4);
+        }
+
+        .ico {
+            width: 1.15em;
+            height: 1.15em;
+            display: inline-block;
+            vertical-align: -0.2em;
+            flex: none;
+        }
+
+        .input-hint {
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 420px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .auth-card {
+                padding: 24px 20px;
+            }
+        }
     </style>
 </head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="url(#g-email)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-email" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-email)" fill-opacity=".22" d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol><symbol id="i-harvest" viewBox="0 0 24 24" fill="none" stroke="url(#g-harvest)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-harvest" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-harvest)" fill-opacity=".22" d="M12 9c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 9c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5zM12 14c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 14c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5z"/><path fill="url(#g-harvest)" fill-opacity=".22" d="M12 2.5c1.2 1.2 1.2 3 0 4.5-1.2-1.5-1.2-3.3 0-4.5z"/><path d="M12 21V9"/></symbol><symbol id="i-password" viewBox="0 0 24 24" fill="none" stroke="url(#g-password)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-password" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-password)" fill-opacity=".22" d="M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 19v-3.5M12 16c0-1.2-.8-2-2-2 0 1.2.8 2 2 2zM12 16c0-1.2.8-2 2-2 0 1.2-.8 2-2 2z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="url(#g-phone)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-phone" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><rect fill="url(#g-phone)" fill-opacity=".22" x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol><symbol id="i-role-shield" viewBox="0 0 24 24" fill="none" stroke="url(#g-role-shield)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-role-shield" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-role-shield)" fill-opacity=".22" d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 14c0-3 1.7-5 6-5 0 3-1.7 5-6 5zM9 14l3.5-3"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="url(#g-sprout)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-sprout" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-sprout)" fill-opacity=".22" d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path fill="url(#g-sprout)" fill-opacity=".22" d="M12 14c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/><path d="M12 21v-9M7 21h10"/></symbol><symbol id="i-user-farmer" viewBox="0 0 24 24" fill="none" stroke="url(#g-user-farmer)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-user-farmer" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><path fill="url(#g-user-farmer)" fill-opacity=".22" d="M2.5 14c0 2 4.3 3.5 9.5 3.5s9.5-1.5 9.5-3.5c0-1-1.7-1.5-4.5-1.5H7C4.2 12.5 2.5 13 2.5 14z"/><path d="M7 12.5C7 8 8.5 5.5 12 5.5s5 2.5 5 7M7.2 10.5h9.6"/></symbol></svg>
 
-    <!-- ===== BACKGROUND ===== -->
+<body>
+
+    <!-- SVG ICONS -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="0" height="0"
+         style="position:absolute;overflow:hidden"
+         aria-hidden="true">
+
+        <defs>
+            <linearGradient id="g-emerald" x1="3" y1="3" x2="21" y2="21"
+                            gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#6ee7b7"/>
+                <stop offset=".55" stop-color="#10b981"/>
+                <stop offset="1" stop-color="#059669"/>
+            </linearGradient>
+        </defs>
+
+        <symbol id="i-email" viewBox="0 0 24 24" fill="none"
+                stroke="url(#g-emerald)" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/>
+            <path d="M3.5 7.5l8.5 6 8.5-6"/>
+        </symbol>
+
+        <symbol id="i-harvest" viewBox="0 0 24 24" fill="none"
+                stroke="url(#g-emerald)" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M12 9c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 9c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5zM12 14c-2.5 0-3.5-1.5-3.5-3.5 2.5 0 3.5 1.5 3.5 3.5zM12 14c2.5 0 3.5-1.5 3.5-3.5-2.5 0-3.5 1.5-3.5 3.5z"/>
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M12 2.5c1.2 1.2 1.2 3 0 4.5-1.2-1.5-1.2-3.3 0-4.5z"/>
+            <path d="M12 21V9"/>
+        </symbol>
+
+        <symbol id="i-password" viewBox="0 0 24 24" fill="none"
+                stroke="url(#g-emerald)" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/>
+            <path d="M8 11V8a4 4 0 0 1 8 0v3M12 19v-3.5"/>
+        </symbol>
+
+        <symbol id="i-phone" viewBox="0 0 24 24" fill="none"
+                stroke="url(#g-emerald)" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+            <rect fill="url(#g-emerald)" fill-opacity=".22"
+                  x="7" y="2.5" width="10" height="19" rx="2"/>
+            <path d="M11 18.5h2"/>
+        </symbol>
+
+        <symbol id="i-role-shield" viewBox="0 0 24 24" fill="none"
+                stroke="url(#g-emerald)" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/>
+            <path d="M9 14c0-3 1.7-5 6-5 0 3-1.7 5-6 5zM9 14l3.5-3"/>
+        </symbol>
+
+        <symbol id="i-sprout" viewBox="0 0 24 24" fill="none"
+                stroke="url(#g-emerald)" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/>
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M12 14c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/>
+            <path d="M12 21v-9M7 21h10"/>
+        </symbol>
+
+        <symbol id="i-user-farmer" viewBox="0 0 24 24" fill="none"
+                stroke="url(#g-emerald)" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+            <path fill="url(#g-emerald)" fill-opacity=".22"
+                  d="M2.5 14c0 2 4.3 3.5 9.5 3.5s9.5-1.5 9.5-3.5c0-1-1.7-1.5-4.5-1.5H7C4.2 12.5 2.5 13 2.5 14z"/>
+            <path d="M7 12.5C7 8 8.5 5.5 12 5.5s5 2.5 5 7M7.2 10.5h9.6"/>
+        </symbol>
+
+    </svg>
+
+    <!-- BACKGROUND -->
+
     <div class="agri-bg-canvas" id="bgCanvas"></div>
-    <div class="bg-plant-silhouette plant-left"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></div>
-    <div class="bg-plant-silhouette plant-right"><svg class="ico" aria-hidden="true"><use href="#i-harvest"/></svg></div>
+
+    <div class="bg-plant-silhouette plant-left">
+        <svg class="ico" aria-hidden="true">
+            <use href="#i-sprout"></use>
+        </svg>
+    </div>
+
+    <div class="bg-plant-silhouette plant-right">
+        <svg class="ico" aria-hidden="true">
+            <use href="#i-harvest"></use>
+        </svg>
+    </div>
+
     <div class="bg-grid-overlay"></div>
+
+    <!-- AUTHENTICATION CARD -->
 
     <div class="auth-wrapper">
         <div class="auth-card">
+
+            <!-- HEADER -->
+
             <div class="brand-header">
+
                 <div class="telemetry-pill">
                     <div class="telemetry-dot"></div>
                     <span>AUTONOMOUS MATRIX ONLINE</span>
                 </div>
-                <div><span class="brand-icon"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></span></div>
+
+                <div>
+                    <span class="brand-icon">
+                        <svg class="ico" aria-hidden="true">
+                            <use href="#i-sprout"></use>
+                        </svg>
+                    </span>
+                </div>
+
                 <h1>AgriAI</h1>
                 <p>Autonomous Greenhouse Intelligence</p>
-                <div class="copyright-tag">©2026 AgriAI Systems. All Rights Reserved.</div>
+
+                <div class="copyright-tag">
+                    ©2026 AgriAI Systems. All Rights Reserved.
+                </div>
+
             </div>
+
+            <!-- TABS -->
 
             <div class="nav-tabs" id="navTabsContainer">
-                <div class="tab active" onclick="switchView('login')">Sign In</div>
-                <div class="tab" onclick="switchView('register')">Register</div>
+                <div class="tab active" onclick="switchView('login')">
+                    Sign In
+                </div>
+
+                <div class="tab" onclick="switchView('register')">
+                    Register
+                </div>
             </div>
 
-            <!-- ===== LOGIN PANE ===== -->
+            <!-- LOGIN -->
+
             <div id="login-pane" class="form-pane active">
+
                 <div class="form-group">
-                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg> Operator Email</span></label>
-                    <input type="email" id="login-email" placeholder="operator@agriai.internal" />
+                    <label>
+                        <span>
+                            <svg class="ico" aria-hidden="true">
+                                <use href="#i-email"></use>
+                            </svg>
+                            Operator Email
+                        </span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        maxlength="254"
+                        autocomplete="username"
+                        oninput="sanitizeEmail(this)"
+                        placeholder="operator@agriai.internal"
+                        required>
                 </div>
+
                 <div class="form-group">
-                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-password"/></svg> Password Key</span></label>
-                    <input type="password" id="login-pass" placeholder="••••••••••••" />
+                    <label>
+                        <span>
+                            <svg class="ico" aria-hidden="true">
+                                <use href="#i-password"></use>
+                            </svg>
+                            Password Key
+                        </span>
+                    </label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="login-pass"
+                            autocomplete="current-password"
+                            placeholder="••••••••••••"
+                            required>
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            aria-controls="login-pass"
+                            onclick="togglePassword('login-pass', this)">
+
+                            <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 3l18 18"/>
+                                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.2 3.9"/>
+                                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
+
                 <div class="forgot-link-container">
-                    <a onclick="switchView('forgot')">Forgot Password?</a>
+                    <a onclick="switchView('forgot')">
+                        Forgot Password?
+                    </a>
                 </div>
-                <button class="action-btn" id="loginBtn" onclick="executeLogin()">Access Control Center</button>
+
+                <button
+                    type="button"
+                    class="action-btn"
+                    id="loginBtn"
+                    onclick="executeLogin()">
+                    Access Control Center
+                </button>
+
             </div>
 
-            <!-- ===== REGISTER PANE ===== -->
+            <!-- REGISTER -->
+
             <div id="register-pane" class="form-pane">
+
                 <div class="form-group">
-                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-user-farmer"/></svg> Full Name</span></label>
-                    <input type="text" id="reg-name" placeholder="e.g. Alex Morgan" />
+                    <label>
+                        <span>
+                            <svg class="ico" aria-hidden="true">
+                                <use href="#i-user-farmer"></use>
+                            </svg>
+                            Full Name
+                        </span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reg-name"
+                        maxlength="100"
+                        autocomplete="name"
+                        oninput="sanitizeFullName(this)"
+                        placeholder="e.g. Alex Morgan"
+                        required>
+
+                    <div class="input-hint">
+                        Use letters, spaces, apostrophes or hyphens.
+                    </div>
                 </div>
+
                 <div class="form-group">
-                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg> Operator Email</span></label>
-                    <input type="email" id="reg-email" placeholder="operator@agriai.internal" />
+                    <label>
+                        <span>
+                            <svg class="ico" aria-hidden="true">
+                                <use href="#i-email"></use>
+                            </svg>
+                            Operator Email
+                        </span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="reg-email"
+                        maxlength="254"
+                        autocomplete="email"
+                        oninput="sanitizeEmail(this)"
+                        placeholder="operator@agriai.internal"
+                        required>
+
+                    <div class="input-hint">
+                        Email must end with @agriai.internal.
+                    </div>
                 </div>
+
                 <div class="form-group">
-                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Mobile Phone</span></label>
-                    <input type="tel" id="reg-phone" placeholder="+27 82 123 4567" />
+                    <label>
+                        <span>
+                            <svg class="ico" aria-hidden="true">
+                                <use href="#i-phone"></use>
+                            </svg>
+                            Mobile Phone
+                        </span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="reg-phone"
+                        inputmode="numeric"
+                        maxlength="10"
+                        minlength="10"
+                        pattern="0[6-8][0-9]{8}"
+                        autocomplete="tel-national"
+                        oninput="sanitizePhone(this)"
+                        placeholder="0821234567"
+                        required>
+
+                    <div class="input-hint">
+                        Enter 10 digits beginning with 06, 07 or 08.
+                    </div>
                 </div>
+
                 <div class="form-group">
-                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-role-shield"/></svg> System Role</span></label>
+                    <label>
+                        <span>
+                            <svg class="ico" aria-hidden="true">
+                                <use href="#i-role-shield"></use>
+                            </svg>
+                            System Role
+                        </span>
+                    </label>
+
                     <select id="reg-role">
                         <option value="Owner">Owner</option>
                         <option value="Manager">Manager</option>
@@ -403,219 +843,882 @@
                         <option value="Technician">Technician</option>
                     </select>
                 </div>
+
                 <div class="form-row">
+
                     <div class="form-group">
-                        <label><span><svg class="ico" aria-hidden="true"><use href="#i-password"/></svg> Password</span></label>
-                        <input type="password" id="reg-pass" placeholder="••••••••••••" />
+                        <label>
+                            <span>
+                                <svg class="ico" aria-hidden="true">
+                                    <use href="#i-password"></use>
+                                </svg>
+                                Password
+                            </span>
+                        </label>
+
+                        <div class="password-input-wrapper">
+                            <input
+                                type="password"
+                                id="reg-pass"
+                                autocomplete="new-password"
+                                placeholder="Create password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                aria-controls="reg-pass"
+                                onclick="togglePassword('reg-pass', this)">
+
+                                <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+
+                                <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 3l18 18"/>
+                                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.2 3.9"/>
+                                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
+
                     <div class="form-group">
-                        <label><span><svg class="ico" aria-hidden="true"><use href="#i-password"/></svg> Confirm</span></label>
-                        <input type="password" id="reg-confirm-pass" placeholder="••••••••••••" />
+                        <label>
+                            <span>
+                                <svg class="ico" aria-hidden="true">
+                                    <use href="#i-password"></use>
+                                </svg>
+                                Confirm
+                            </span>
+                        </label>
+
+                        <div class="password-input-wrapper">
+                            <input
+                                type="password"
+                                id="reg-confirm-pass"
+                                autocomplete="new-password"
+                                placeholder="Confirm password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                aria-controls="reg-confirm-pass"
+                                onclick="togglePassword('reg-confirm-pass', this)">
+
+                                <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+
+                                <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 3l18 18"/>
+                                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.2 3.9"/>
+                                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
+
                 </div>
-                <button class="action-btn" id="registerBtn" onclick="executeRegister()">Provision Account</button>
+
+                <div class="input-hint password-hint">
+                    Password must contain at least 8 characters, one uppercase letter and one special character, such as ! @ # $ %.
+                </div>
+
+                <button
+                    type="button"
+                    class="action-btn"
+                    id="registerBtn"
+                    onclick="executeRegister()">
+                    Provision Account
+                </button>
+
             </div>
 
-            <!-- ===== FORGOT PASSWORD PANE ===== -->
+            <!-- FORGOT PASSWORD -->
+
             <div id="forgot-pane" class="form-pane">
+
                 <div class="form-group">
-                    <label><span><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg> Recovery Email</span></label>
-                    <input type="email" id="forgot-email" placeholder="operator@agriai.internal" />
+                    <label>
+                        <span>
+                            <svg class="ico" aria-hidden="true">
+                                <use href="#i-email"></use>
+                            </svg>
+                            Recovery Email
+                        </span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="forgot-email"
+                        maxlength="254"
+                        autocomplete="email"
+                        oninput="sanitizeEmail(this)"
+                        placeholder="operator@agriai.internal"
+                        required>
+
+                    <div class="input-hint">
+                        Use your registered @agriai.internal email address.
+                    </div>
                 </div>
-                <button class="action-btn" onclick="executeForgotPassword()">Dispatch Reset Link</button>
-                <button class="action-btn secondary-action-btn" onclick="switchView('login')">Return to Sign In</button>
+
+                <button
+                    type="button"
+                    class="action-btn"
+                    id="forgotBtn"
+                    onclick="executeForgotPassword()">
+                    Dispatch Reset Link
+                </button>
+
+                <button
+                    type="button"
+                    class="action-btn secondary-action-btn"
+                    onclick="switchView('login')">
+                    Return to Sign In
+                </button>
+
             </div>
 
-            <div id="feedback-msg"></div>
+            <div id="feedback-msg" aria-live="polite"></div>
+
         </div>
     </div>
 
     <script>
-        // ===== BACKGROUND PARTICLES =====
-        (function initParticles() {
-            const canvas = document.getElementById('bgCanvas');
-            for (let i = 0; i < 35; i++) {
-                const p = document.createElement('div');
-                p.className = 'floating-particle';
-                const size = Math.random() * 7 + 3;
-                p.style.width = size + 'px';
-                p.style.height = size + 'px';
-                p.style.left = Math.random() * 100 + 'vw';
-                p.style.animationDuration = (Math.random() * 9 + 6) + 's';
-                p.style.animationDelay = (Math.random() * 6) + 's';
-                canvas.appendChild(p);
+
+        /* =========================================================
+           EMAIL VALIDATION
+        ========================================================= */
+
+        const EMAIL_PATTERN =
+            /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@agriai\.internal$/i;
+
+        function sanitizeEmail(input) {
+
+            const value = input.value;
+            const atIndex = value.indexOf('@');
+
+            const allowedLocalCharacters =
+                /[^A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]/g;
+
+            let cleaned;
+
+            if (atIndex === -1) {
+
+                cleaned = value.replace(
+                    allowedLocalCharacters,
+                    ''
+                );
+
+            } else {
+
+                const localPart = value
+                    .slice(0, atIndex)
+                    .replace(allowedLocalCharacters, '');
+
+                const domainPart = value
+                    .slice(atIndex + 1)
+                    .replace(/[^A-Za-z0-9.-]/g, '');
+
+                cleaned = localPart + '@' + domainPart;
             }
-        })();
 
-        // ===== TAB SWITCHING =====
-        function switchView(view) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.form-pane').forEach(p => p.classList.remove('active'));
-            document.getElementById('feedback-msg').innerText = '';
-            document.getElementById('feedback-msg').className = '';
+            input.value = cleaned.slice(0, 254);
+        }
 
-            const tabsContainer = document.getElementById('navTabsContainer');
-            if (view === 'login') {
-                tabsContainer.style.display = 'flex';
-                document.querySelectorAll('.tab')[0].classList.add('active');
-                document.getElementById('login-pane').classList.add('active');
-            } else if (view === 'register') {
-                tabsContainer.style.display = 'flex';
-                document.querySelectorAll('.tab')[1].classList.add('active');
-                document.getElementById('register-pane').classList.add('active');
-            } else if (view === 'forgot') {
-                tabsContainer.style.display = 'none';
-                document.getElementById('forgot-pane').classList.add('active');
+        function isValidEmail(email) {
+
+            return typeof email === 'string' &&
+                email.length <= 254 &&
+                EMAIL_PATTERN.test(email);
+        }
+
+        function normalizeEmail(email) {
+            return email.trim().toLowerCase();
+        }
+
+
+        /* =========================================================
+           FULL NAME VALIDATION
+        ========================================================= */
+
+        function sanitizeFullName(input) {
+
+            let value = input.value;
+
+            value = value.replace(/[^\p{L}\p{M}\s'-]/gu, '');
+
+            input.value = value.slice(0, 100);
+        }
+
+        function isValidFullName(name) {
+
+            const pattern =
+                /^[\p{L}\p{M}]+(?:[ '\-][\p{L}\p{M}]+)*$/u;
+
+            return name.length >= 2 &&
+                name.length <= 100 &&
+                pattern.test(name);
+        }
+
+
+        /* =========================================================
+           PHONE VALIDATION
+        ========================================================= */
+
+        function sanitizePhone(input) {
+
+            input.value = input.value
+                .replace(/[^0-9]/g, '')
+                .slice(0, 10);
+        }
+
+        function isValidPhone(phone) {
+
+            return /^0[6-8][0-9]{8}$/.test(phone);
+        }
+
+
+        /* =========================================================
+           STRONG PASSWORD VALIDATION
+        ========================================================= */
+
+        // Special characters accepted by the password rule.
+        const SPECIAL_CHARACTERS =
+            "!@#$%^&*()-_=+[]{};:'\",.<>/?\\|`~";
+
+        function isStrongPassword(password) {
+
+            const hasMinimumLength = password.length >= 8;
+
+            const hasUppercase = /[A-Z]/.test(password);
+
+            const hasSpecialCharacter = [...password].some(character =>
+                SPECIAL_CHARACTERS.includes(character)
+            );
+
+            return hasMinimumLength &&
+                hasUppercase &&
+                hasSpecialCharacter;
+        }
+
+
+        function getPasswordError(password) {
+
+            if (password.length < 8) {
+                return 'Password must contain at least 8 characters.';
+            }
+
+            if (!/[A-Z]/.test(password)) {
+                return 'Password must contain at least one uppercase letter.';
+            }
+
+            const hasSpecialCharacter = [...password].some(character =>
+                SPECIAL_CHARACTERS.includes(character)
+            );
+
+            if (!hasSpecialCharacter) {
+                return 'Password must contain at least one special character, such as ! @ # or $.';
+            }
+
+            return null;
+        }
+
+
+        /* =========================================================
+           SHOW / HIDE PASSWORD
+        ========================================================= */
+
+        function togglePassword(inputId, button) {
+
+            const passwordInput = document.getElementById(inputId);
+
+            if (!passwordInput) {
+                return;
+            }
+
+            const isCurrentlyHidden =
+                passwordInput.type === 'password';
+
+            passwordInput.type =
+                isCurrentlyHidden ? 'text' : 'password';
+
+            button.setAttribute(
+                'aria-pressed',
+                String(isCurrentlyHidden)
+            );
+
+            button.setAttribute(
+                'aria-label',
+                isCurrentlyHidden ? 'Hide password' : 'Show password'
+            );
+
+            passwordInput.focus();
+        }
+
+
+        /* =========================================================
+           FEEDBACK MESSAGES
+        ========================================================= */
+
+        function showMessage(message, type) {
+
+            const msg = document.getElementById('feedback-msg');
+
+            msg.className = type;
+            msg.textContent = message;
+        }
+
+        function clearMessage() {
+
+            const msg = document.getElementById('feedback-msg');
+
+            msg.textContent = '';
+            msg.className = '';
+            msg.style.color = '';
+        }
+
+        async function readApiResponse(response) {
+
+            try {
+                return await response.json();
+            } catch {
+                return {};
             }
         }
 
-        // ===== REGISTER =====
-        async function executeRegister() {
-            const fullName = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const phone = document.getElementById('reg-phone').value.trim();
-            const role = document.getElementById('reg-role').value;
-            const password = document.getElementById('reg-pass').value.trim();
-            const confirm = document.getElementById('reg-confirm-pass').value.trim();
-            const msg = document.getElementById('feedback-msg');
-            const btn = document.getElementById('registerBtn');
 
-            // Validation
-            if (!fullName || !email || !password || !confirm || !role) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Please complete all required fields.';
+        /* =========================================================
+           BACKGROUND PARTICLES
+        ========================================================= */
+
+        (function initParticles() {
+
+            const canvas = document.getElementById('bgCanvas');
+
+            for (let i = 0; i < 35; i++) {
+
+                const p = document.createElement('div');
+
+                p.className = 'floating-particle';
+
+                const size = Math.random() * 7 + 3;
+
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + 'vw';
+
+                p.style.animationDuration =
+                    (Math.random() * 9 + 6) + 's';
+
+                p.style.animationDelay =
+                    (Math.random() * 6) + 's';
+
+                canvas.appendChild(p);
+            }
+
+        })();
+
+
+        /* =========================================================
+           TAB SWITCHING
+        ========================================================= */
+
+        function switchView(view) {
+
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.querySelectorAll('.form-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+
+            clearMessage();
+
+            const tabsContainer =
+                document.getElementById('navTabsContainer');
+
+            if (view === 'login') {
+
+                tabsContainer.style.display = 'flex';
+
+                document.querySelectorAll('.tab')[0]
+                    .classList.add('active');
+
+                document.getElementById('login-pane')
+                    .classList.add('active');
+
+            } else if (view === 'register') {
+
+                tabsContainer.style.display = 'flex';
+
+                document.querySelectorAll('.tab')[1]
+                    .classList.add('active');
+
+                document.getElementById('register-pane')
+                    .classList.add('active');
+
+            } else if (view === 'forgot') {
+
+                tabsContainer.style.display = 'none';
+
+                document.getElementById('forgot-pane')
+                    .classList.add('active');
+            }
+        }
+
+
+        /* =========================================================
+           REGISTER
+        ========================================================= */
+
+        async function executeRegister() {
+
+            const fullName =
+                document.getElementById('reg-name').value.trim();
+
+            const email = normalizeEmail(
+                document.getElementById('reg-email').value
+            );
+
+            const phone =
+                document.getElementById('reg-phone').value.trim();
+
+            const role =
+                document.getElementById('reg-role').value;
+
+            // Never trim passwords.
+            const password =
+                document.getElementById('reg-pass').value;
+
+            const confirm =
+                document.getElementById('reg-confirm-pass').value;
+
+            const btn =
+                document.getElementById('registerBtn');
+
+
+            // Required fields.
+
+            if (!fullName || !email || !phone ||
+                !password || !confirm || !role) {
+
+                showMessage(
+                    'Please complete all required fields.',
+                    'msg-error'
+                );
+
                 return;
             }
-            if (fullName.length < 2 || fullName.length > 100) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Full Name must be between 2 and 100 characters.';
+
+
+            // Full-name validation.
+
+            if (!isValidFullName(fullName)) {
+
+                showMessage(
+                    'Full name must contain 2–100 characters and only letters, spaces, apostrophes or hyphens.',
+                    'msg-error'
+                );
+
                 return;
             }
+
+
+            // Email validation.
+
+            if (!isValidEmail(email)) {
+
+                showMessage(
+                    'Invalid email address. Your email must end with @agriai.internal.',
+                    'msg-error'
+                );
+
+                return;
+            }
+
+
+            // Phone validation.
+
+            if (!isValidPhone(phone)) {
+
+                showMessage(
+                    'Enter a valid 10-digit South African mobile number starting with 06, 07 or 08.',
+                    'msg-error'
+                );
+
+                return;
+            }
+
+
+            // Strong password validation.
+
+            const passwordError = getPasswordError(password);
+
+            if (passwordError) {
+
+                showMessage(
+                    passwordError,
+                    'msg-error'
+                );
+
+                return;
+            }
+
+
+            // Password confirmation.
+
             if (password !== confirm) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Passwords do not match.';
+
+                showMessage(
+                    'Passwords do not match.',
+                    'msg-error'
+                );
+
                 return;
             }
-            if (password.length < 6) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Password must be at least 6 characters.';
-                return;
-            }
+
 
             btn.disabled = true;
             btn.textContent = 'Provisioning...';
 
             try {
+
                 const res = await fetch('/api/Auth/register', {
+
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ fullName, email, phone, role, passwordHash: password })
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        phone,
+                        role,
+                        passwordHash: password
+                    })
+
                 });
-                const data = await res.json();
+
+
+                const data = await readApiResponse(res);
+
+
                 if (res.ok) {
-                    msg.className = 'msg-success';
-                    msg.innerText = 'Account created successfully! Redirecting...';
-                    localStorage.setItem('operatorEmail', email);
-                    localStorage.setItem('operatorRole', role);
+
+                    showMessage(
+                        'Account created successfully! Redirecting...',
+                        'msg-success'
+                    );
+
+                    localStorage.setItem(
+                        'operatorEmail',
+                        email
+                    );
+
+                    localStorage.setItem(
+                        'operatorRole',
+                        role
+                    );
+
                     setTimeout(() => {
+
                         window.location.href = 'dashboard.html';
+
                     }, 1200);
+
                 } else {
-                    msg.className = 'msg-error';
-                    msg.innerText = data.message || 'Registration failed.';
+
+                    showMessage(
+                        data.message || 'Registration failed.',
+                        'msg-error'
+                    );
                 }
+
+
             } catch (err) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Network error. Please try again.';
+
+                console.error('Registration error:', err);
+
+                showMessage(
+                    'Network error. Please try again.',
+                    'msg-error'
+                );
+
             } finally {
+
                 btn.disabled = false;
                 btn.textContent = 'Provision Account';
             }
         }
 
-        // ===== LOGIN =====
+
+        /* =========================================================
+           LOGIN
+        ========================================================= */
+
         async function executeLogin() {
-            const email = document.getElementById('login-email').value.trim();
-            const password = document.getElementById('login-pass').value.trim();
-            const msg = document.getElementById('feedback-msg');
-            const btn = document.getElementById('loginBtn');
+
+            const email = normalizeEmail(
+                document.getElementById('login-email').value
+            );
+
+            const password =
+                document.getElementById('login-pass').value;
+
+            const btn =
+                document.getElementById('loginBtn');
+
 
             if (!email || !password) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Please enter valid credentials.';
+
+                showMessage(
+                    'Please enter your email and password.',
+                    'msg-error'
+                );
+
                 return;
             }
+
+
+            // Validate email before sending request.
+
+            if (!isValidEmail(email)) {
+
+                showMessage(
+                    'Invalid email address. Your email must end with @agriai.internal.',
+                    'msg-error'
+                );
+
+                return;
+            }
+
 
             btn.disabled = true;
             btn.textContent = 'Signing in...';
 
             try {
+
                 const res = await fetch('/api/Auth/login', {
+
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, passwordHash: password })
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        email,
+                        passwordHash: password
+                    })
+
                 });
-                const data = await res.json();
+
+
+                const data = await readApiResponse(res);
+
+
                 if (res.ok) {
-                    localStorage.setItem('operatorEmail', data.email || email);
-                    localStorage.setItem('operatorId', data.operatorId || '1');
-                    localStorage.setItem('operatorRole', data.role || 'Owner');
+
+                    localStorage.setItem(
+                        'operatorEmail',
+                        data.email || email
+                    );
+
+                    if (data.operatorId !== undefined &&
+                        data.operatorId !== null) {
+
+                        localStorage.setItem(
+                            'operatorId',
+                            data.operatorId
+                        );
+                    }
+
+                    if (data.role) {
+
+                        localStorage.setItem(
+                            'operatorRole',
+                            data.role
+                        );
+                    }
+
                     window.location.href = 'dashboard.html';
+
                 } else {
-                    msg.className = 'msg-error';
-                    msg.innerText = data.message || 'Invalid credentials.';
+
+                    showMessage(
+                        data.message || 'Invalid credentials.',
+                        'msg-error'
+                    );
                 }
+
+
             } catch (err) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Server unreachable.';
+
+                console.error('Login error:', err);
+
+                showMessage(
+                    'Server unreachable. Please try again.',
+                    'msg-error'
+                );
+
             } finally {
+
                 btn.disabled = false;
                 btn.textContent = 'Access Control Center';
             }
         }
 
-        // ===== FORGOT PASSWORD =====
+
+        /* =========================================================
+           FORGOT PASSWORD
+        ========================================================= */
+
         async function executeForgotPassword() {
-            const email = document.getElementById('forgot-email').value.trim();
-            const msg = document.getElementById('feedback-msg');
+
+            const email = normalizeEmail(
+                document.getElementById('forgot-email').value
+            );
+
+            const btn =
+                document.getElementById('forgotBtn');
+
 
             if (!email) {
-                msg.className = 'msg-error';
-                msg.innerText = 'Please enter your recovery email.';
+
+                showMessage(
+                    'Please enter your recovery email.',
+                    'msg-error'
+                );
+
                 return;
             }
 
-            msg.className = '';
-            msg.style.color = '#cbd5e1';
-            msg.innerText = 'Dispatching recovery telemetry...';
+
+            if (!isValidEmail(email)) {
+
+                showMessage(
+                    'Invalid email address. Your email must end with @agriai.internal.',
+                    'msg-error'
+                );
+
+                return;
+            }
+
+
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            showMessage(
+                'Processing recovery request...',
+                ''
+            );
+
 
             try {
-                const res = await fetch('/api/auth/forgot-password', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email })
-                });
-                const data = await res.json();
-                msg.className = 'msg-success';
-                msg.innerText = data.message || 'If your email is registered, a reset link has been dispatched.';
-            } catch {
-                msg.className = 'msg-error';
-                msg.innerText = 'Network communication error.';
+
+                const res = await fetch(
+                    '/api/Auth/forgot-password',
+                    {
+                        method: 'POST',
+
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+
+                        body: JSON.stringify({
+                            email
+                        })
+                    }
+                );
+
+
+                const data = await readApiResponse(res);
+
+
+                if (!res.ok) {
+
+                    showMessage(
+                        data.message || 'Unable to process request.',
+                        'msg-error'
+                    );
+
+                    return;
+                }
+
+
+                showMessage(
+                    data.message ||
+                    'Your recovery request has been received.',
+                    'msg-success'
+                );
+
+
+            } catch (err) {
+
+                console.error('Forgot password error:', err);
+
+                showMessage(
+                    'Network communication error. Please try again.',
+                    'msg-error'
+                );
+
+            } finally {
+
+                btn.disabled = false;
+                btn.textContent = 'Dispatch Reset Link';
             }
         }
 
-        // ===== ENTER KEY SUPPORT =====
+
+        /* =========================================================
+           ENTER KEY SUPPORT
+        ========================================================= */
+
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                if (document.getElementById('login-pane').classList.contains('active')) {
-                    executeLogin();
-                } else if (document.getElementById('register-pane').classList.contains('active')) {
-                    executeRegister();
-                } else if (document.getElementById('forgot-pane').classList.contains('active')) {
-                    executeForgotPassword();
-                }
+
+            if (e.key !== 'Enter') {
+                return;
             }
+
+            if (
+                document.getElementById('login-pane')
+                    .classList.contains('active')
+            ) {
+
+                executeLogin();
+
+            } else if (
+                document.getElementById('register-pane')
+                    .classList.contains('active')
+            ) {
+
+                executeRegister();
+
+            } else if (
+                document.getElementById('forgot-pane')
+                    .classList.contains('active')
+            ) {
+
+                executeForgotPassword();
+            }
+
         });
+
     </script>
+
 </body>
 </html>
