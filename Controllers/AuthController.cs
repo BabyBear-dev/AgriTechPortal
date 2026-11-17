@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AgritechPortal.Models;
@@ -27,7 +26,35 @@ namespace AgritechPortal.Controllers
             _emailService = emailService;
         }
 
-        // ===== PASSWORD HASHING =====
+        // =====================================================
+        // REGEX VALIDATION PATTERNS
+        // =====================================================
+
+        // Only @agriai.internal email addresses are permitted.
+        // Supports appropriate email characters in the local part.
+
+        private static readonly Regex EmailRegex = new Regex(
+            @"\A(?=.{1,64}@)[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@agriai\.internal\z",
+            RegexOptions.Compiled |
+            RegexOptions.IgnoreCase |
+            RegexOptions.CultureInvariant
+        );
+
+        // South African mobile number:
+        // Exactly 10 digits.
+        // Must start with 06, 07 or 08.
+
+        private static readonly Regex PhoneRegex = new Regex(
+            @"\A0[6-8][0-9]{8}\z",
+            RegexOptions.Compiled |
+            RegexOptions.CultureInvariant
+        );
+
+
+        // =====================================================
+        // PASSWORD HASHING
+        // =====================================================
+
         private string HashPassword(string password)
         {
             using var sha256 = SHA256.Create();
@@ -39,31 +66,82 @@ namespace AgritechPortal.Controllers
             return Convert.ToBase64String(bytes);
         }
 
-        // ===== FULL NAME VALIDATION =====
-        private bool IsValidFullName(string fullName)
+
+        // =====================================================
+        // FULL NAME VALIDATION
+        // =====================================================
+
+        private bool IsValidFullName(string? fullName)
         {
             if (string.IsNullOrWhiteSpace(fullName))
                 return false;
 
             fullName = fullName.Trim();
 
-            if (fullName.Length < 2 || fullName.Length > 100)
+            if (fullName.Length < 2 ||
+                fullName.Length > 100)
+            {
                 return false;
+            }
 
-            // Allow letters, spaces, hyphens and apostrophes.
-            // Supports international characters.
             return Regex.IsMatch(
                 fullName,
                 @"\A[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*\z"
             );
         }
 
-        // ===== REGISTER =====
+
+        // =====================================================
+        // EMAIL VALIDATION
+        // =====================================================
+
+        private bool IsValidEmail(string? email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return false;
+
+            email = email.Trim();
+
+            if (email.Length > 254)
+                return false;
+
+            return EmailRegex.IsMatch(email);
+        }
+
+
+        // =====================================================
+        // SOUTH AFRICAN PHONE VALIDATION
+        // =====================================================
+
+        private bool IsValidPhone(string? phone)
+        {
+            if (string.IsNullOrWhiteSpace(phone))
+                return false;
+
+            return PhoneRegex.IsMatch(phone);
+        }
+
+
+        // =====================================================
+        // REGISTER
+        // =====================================================
+
         [HttpPost("register")]
         public async Task<IActionResult> Register(
             [FromBody] RegisterDto dto)
         {
-            // Validate Full Name
+            if (dto == null)
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid registration request."
+                });
+            }
+
+            // -------------------------------------------------
+            // FULL NAME VALIDATION
+            // -------------------------------------------------
+
             if (!IsValidFullName(dto.FullName))
             {
                 return BadRequest(new
@@ -72,7 +150,11 @@ namespace AgritechPortal.Controllers
                 });
             }
 
-            // Validate Email
+
+            // -------------------------------------------------
+            // EMAIL VALIDATION
+            // -------------------------------------------------
+
             if (string.IsNullOrWhiteSpace(dto.Email))
             {
                 return BadRequest(new
@@ -81,19 +163,34 @@ namespace AgritechPortal.Controllers
                 });
             }
 
-            string email = dto.Email.Trim();
+            string email = dto.Email.Trim().ToLowerInvariant();
 
-            if (!Regex.IsMatch(
-                email,
-                @"\A[^\s@]+@[^\s@]+\.[^\s@]{2,}\z"))
+            if (!IsValidEmail(email))
             {
                 return BadRequest(new
                 {
-                    message = "Please enter a valid email address."
+                    message = "Invalid email address. Your email must end with @agriai.internal."
                 });
             }
 
-            // Validate Password
+
+            // -------------------------------------------------
+            // PHONE VALIDATION
+            // -------------------------------------------------
+
+            if (!IsValidPhone(dto.Phone))
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid South African mobile number. Enter exactly 10 digits, starting with 06, 07 or 08. Only numbers are allowed."
+                });
+            }
+
+
+            // -------------------------------------------------
+            // PASSWORD VALIDATION
+            // -------------------------------------------------
+
             if (string.IsNullOrEmpty(dto.PasswordHash) ||
                 dto.PasswordHash.Length < 6)
             {
@@ -103,7 +200,11 @@ namespace AgritechPortal.Controllers
                 });
             }
 
-            // Validate Role
+
+            // -------------------------------------------------
+            // ROLE VALIDATION
+            // -------------------------------------------------
+
             var allowedRoles = new[]
             {
                 "Owner",
@@ -113,7 +214,9 @@ namespace AgritechPortal.Controllers
                 "Technician"
             };
 
-            if (!allowedRoles.Contains(dto.Role))
+            string role = dto.Role?.Trim() ?? "";
+
+            if (!allowedRoles.Contains(role))
             {
                 return BadRequest(new
                 {
@@ -121,7 +224,11 @@ namespace AgritechPortal.Controllers
                 });
             }
 
-            // Check duplicate email
+
+            // -------------------------------------------------
+            // DUPLICATE EMAIL CHECK
+            // -------------------------------------------------
+
             if (await _context.Operators.AnyAsync(
                 o => o.Email == email))
             {
@@ -131,34 +238,72 @@ namespace AgritechPortal.Controllers
                 });
             }
 
-            // Save validated information to Neon
+
+            // -------------------------------------------------
+            // CREATE OPERATOR
+            // -------------------------------------------------
+
             var op = new Operator
             {
                 FullName = dto.FullName.Trim(),
+
                 Email = email,
-                Phone = dto.Phone?.Trim() ?? "",
-                Role = dto.Role,
+
+                Phone = dto.Phone,
+
+                Role = role,
+
                 PasswordHash = HashPassword(dto.PasswordHash)
             };
+
+
+            // -------------------------------------------------
+            // SAVE TO DATABASE
+            // -------------------------------------------------
 
             _context.Operators.Add(op);
 
             await _context.SaveChangesAsync();
 
+
+            // -------------------------------------------------
+            // REGISTRATION RESPONSE
+            // -------------------------------------------------
+
             return Ok(new
             {
                 message = "Registration successful.",
+
                 email = op.Email,
+
                 role = op.Role,
+
                 userId = op.Id
             });
         }
 
-        // ===== LOGIN =====
+
+        // =====================================================
+        // LOGIN
+        // =====================================================
+
         [HttpPost("login")]
         public async Task<IActionResult> Login(
             [FromBody] LoginDto dto)
         {
+            if (dto == null)
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid login request."
+                });
+            }
+
+
+            // -------------------------------------------------
+            // REQUIRED FIELDS
+            // -------------------------------------------------
+
             if (string.IsNullOrWhiteSpace(dto.Email) ||
                 string.IsNullOrEmpty(dto.PasswordHash))
             {
@@ -168,7 +313,25 @@ namespace AgritechPortal.Controllers
                 });
             }
 
-            string email = dto.Email.Trim();
+
+            // -------------------------------------------------
+            // EMAIL VALIDATION
+            // -------------------------------------------------
+
+            string email = dto.Email.Trim().ToLowerInvariant();
+
+            if (!IsValidEmail(email))
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid email address. Your email must end with @agriai.internal."
+                });
+            }
+
+
+            // -------------------------------------------------
+            // FIND OPERATOR
+            // -------------------------------------------------
 
             var op = await _context.Operators
                 .FirstOrDefaultAsync(o => o.Email == email);
@@ -181,6 +344,11 @@ namespace AgritechPortal.Controllers
                 });
             }
 
+
+            // -------------------------------------------------
+            // PASSWORD VERIFICATION
+            // -------------------------------------------------
+
             var hash = HashPassword(dto.PasswordHash);
 
             if (op.PasswordHash != hash)
@@ -191,20 +359,45 @@ namespace AgritechPortal.Controllers
                 });
             }
 
+
+            // -------------------------------------------------
+            // LOGIN RESPONSE
+            // -------------------------------------------------
+
             return Ok(new
             {
                 message = "Login successful.",
+
                 email = op.Email,
+
                 role = op.Role,
+
                 userId = op.Id
             });
         }
 
-        // ===== FORGOT PASSWORD =====
+
+        // =====================================================
+        // FORGOT PASSWORD
+        // =====================================================
+
         [HttpPost("forgot-password")]
         public async Task<IActionResult> ForgotPassword(
             [FromBody] ForgotDto dto)
         {
+            if (dto == null)
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid password recovery request."
+                });
+            }
+
+
+            // -------------------------------------------------
+            // REQUIRED EMAIL
+            // -------------------------------------------------
+
             if (string.IsNullOrWhiteSpace(dto.Email))
             {
                 return BadRequest(new
@@ -213,12 +406,38 @@ namespace AgritechPortal.Controllers
                 });
             }
 
-            string email = dto.Email.Trim();
+
+            // -------------------------------------------------
+            // EMAIL VALIDATION
+            // -------------------------------------------------
+
+            string email = dto.Email.Trim().ToLowerInvariant();
+
+            if (!IsValidEmail(email))
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid recovery email. Use your @agriai.internal email address."
+                });
+            }
+
+
+            // -------------------------------------------------
+            // FIND OPERATOR
+            // -------------------------------------------------
 
             var op = await _context.Operators
                 .FirstOrDefaultAsync(o => o.Email == email);
 
-            // Do not reveal whether an account exists
+
+            // -------------------------------------------------
+            // GENERIC RESPONSE
+            // -------------------------------------------------
+
+            // Preserve account-existence privacy.
+            // The original implementation does not yet
+            // generate tokens or dispatch reset emails.
+
             return Ok(new
             {
                 message = "If your email is registered, a reset link has been dispatched."
@@ -226,7 +445,11 @@ namespace AgritechPortal.Controllers
         }
     }
 
-    // ===== REGISTRATION DTO =====
+
+    // =========================================================
+    // REGISTRATION DTO
+    // =========================================================
+
     public class RegisterDto
     {
         public string FullName { get; set; } = string.Empty;
@@ -240,7 +463,11 @@ namespace AgritechPortal.Controllers
         public string PasswordHash { get; set; } = string.Empty;
     }
 
-    // ===== LOGIN DTO =====
+
+    // =========================================================
+    // LOGIN DTO
+    // =========================================================
+
     public class LoginDto
     {
         public string Email { get; set; } = string.Empty;
@@ -248,7 +475,11 @@ namespace AgritechPortal.Controllers
         public string PasswordHash { get; set; } = string.Empty;
     }
 
-    // ===== FORGOT PASSWORD DTO =====
+
+    // =========================================================
+    // FORGOT PASSWORD DTO
+    // =========================================================
+
     public class ForgotDto
     {
         public string Email { get; set; } = string.Empty;
